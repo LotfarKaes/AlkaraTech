@@ -607,7 +607,6 @@ html.js-ready .hero h1 .line>span{transform:translateY(110%);opacity:0;animation
   display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px;
   background:var(--tab-bar-bg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
   border:1px solid var(--line);border-radius:18px;margin-bottom:40px;
-  position:sticky;top:88px;z-index:60;
 }
 .tab-btn{
   position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;
@@ -632,12 +631,12 @@ html.js-ready .hero h1 .line>span{transform:translateY(110%);opacity:0;animation
   color:var(--ink-3);opacity:.6;
 }
 @media (max-width:900px){
-  .tab-bar{grid-template-columns:repeat(2,1fr);top:80px}
+  .tab-bar{grid-template-columns:repeat(2,1fr)}
   .tab-btn{flex-direction:row;justify-content:flex-start;gap:10px;padding:13px 14px}
   .tab-btn .tab-num{display:none}
 }
 @media (max-width:520px){
-  .tab-bar{grid-template-columns:1fr;top:76px}
+  .tab-bar{grid-template-columns:1fr}
 }
 
 .tab-panels{position:relative}

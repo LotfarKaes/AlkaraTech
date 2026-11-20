@@ -9,6 +9,31 @@ var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- Light / dark theme ---------- */
+var THEME_KEY='alkara-theme';
+function getTheme(){
+  var t=document.documentElement.getAttribute('data-theme');
+  return t==='light'?'light':'dark';
+}
+function setTheme(theme){
+  theme=theme==='light'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',theme);
+  try{localStorage.setItem(THEME_KEY,theme)}catch(e){}
+  var meta=$('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',theme==='light'?'#F3F6FC':'#06080F');
+  var next=theme==='light'?'dark':'light';
+  var label=next==='light'?'Switch to light mode':'Switch to dark mode';
+  $$('[data-theme-toggle]').forEach(function(btn){
+    btn.setAttribute('aria-label',label);
+    btn.setAttribute('title',next==='light'?'Light mode':'Dark mode');
+  });
+  var lbl=$('[data-theme-toggle-label]');
+  if(lbl)lbl.textContent=theme==='light'?'Dark mode':'Light mode';
+}
+function toggleTheme(){setTheme(getTheme()==='dark'?'light':'dark')}
+$$('[data-theme-toggle]').forEach(function(btn){btn.addEventListener('click',toggleTheme)});
+setTheme(getTheme());
+
 /* ---------- Toast ---------- */
 var toastEl=$('#toast'),toastMsg=$('#toastMsg'),toastT=null;
 function toast(msg){
@@ -349,7 +374,7 @@ $$('.folio-card').forEach(function(card){
       '<h3 id="folioTitle">'+d.title+'</h3>'+
       '<p style="color:var(--ink-2);font-size:.92rem;margin:10px 0 18px">'+d.intro+'</p>'+
       '<div class="badges" style="margin-bottom:20px">'+badges+'</div>'+
-      '<div style="background:rgba(6,9,18,.6);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:18px">'+rows+'</div>'+
+      '<div style="background:var(--feat-bg);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:18px">'+rows+'</div>'+
       '<p style="border-left:3px solid var(--cyan);padding:6px 0 6px 16px;color:var(--ink-2);font-size:.88rem">'+d.note+'</p>';
     openLayer($('#folioModal'));
   });

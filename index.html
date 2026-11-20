@@ -1,7 +1,10 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
+  <script>
+  (function(){try{var t=localStorage.getItem('alkara-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SaaS MVP &amp; AI Rescue | AlkaraTech</title>
   <meta name="description" content="AlkaraTech helps solo founders and startups ship SaaS MVPs, rescue AI-built apps, and automate growth. Based in Sweden, serving clients worldwide.">
@@ -227,6 +230,14 @@
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </div>
+    <button type="button" class="theme-toggle" id="themeToggle" data-theme-toggle aria-label="Switch to light mode" title="Light / dark mode">
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+      </svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+    </button>
     <div class="nav-ctas">
       <button class="btn btn-outline btn-sm magnetic" data-open="booking">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
@@ -247,6 +258,18 @@
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
   <div class="mnav-bg" data-close-mnav></div>
   <div class="mnav-panel">
+    <div class="mnav-theme">
+      <span class="mnav-theme-label">Appearance</span>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+        <span class="theme-toggle-text" data-theme-toggle-label>Light mode</span>
+      </button>
+    </div>
     <a href="#services" class="mnav-a">Services <span class="idx">01</span></a>
     <a href="#proof" class="mnav-a">Example Work <span class="idx">02</span></a>
     <a href="#estimator" class="mnav-a">MVP Estimator <span class="idx">03</span></a>
@@ -271,12 +294,12 @@
   <div class="hero-grid">
     <div class="hero-copy">
       <div class="pill reveal"><span class="dot"></span>Based in Sweden · Working with founders worldwide</div>
-      <h1 id="hero-title">
+      <h1 id="hero-title" class="display-head">
         <span class="line"><span style="--d:.08s">From Idea to a</span></span>
-        <span class="line"><span style="--d:.18s" class="gradtext">Working SaaS Product</span></span>
-        <span class="line"><span style="--d:.28s">in as Little as 14 Days.</span></span>
+        <span class="line"><span style="--d:.18s" class="hl-indigo">Working SaaS Product</span></span>
+        <span class="line"><span style="--d:.28s">in as Little as <span class="hl-green">14 Days</span>.</span></span>
       </h1>
-      <p class="hero-sub reveal" style="--d:.35s">
+      <p class="hero-sub lead-sub reveal" style="--d:.35s">
         <strong>AlkaraTech</strong> helps solo founders and startups plan, build, and launch reliable software.
         We also rescue apps made with Lovable, Bolt, and Replit, modernise older systems, and
         create practical AI automations.
@@ -371,8 +394,8 @@
   <div class="wrap">
     <div class="section-head">
       <div class="pill reveal"><span class="dot"></span>Four ways we can help</div>
-      <h2 id="services-title" class="reveal" style="--d:.08s">Software Support from <span class="gradtext">First Idea to Growth</span></h2>
-      <p class="reveal" style="--d:.16s">Whether you are starting with an idea or improving a live product, AlkaraTech can help you plan, build, launch, and grow it.</p>
+      <h2 id="services-title" class="display-head reveal" style="--d:.08s">Software Support from <span class="hl-indigo">First Idea to Growth</span></h2>
+      <p class="lead-sub reveal" style="--d:.16s">Whether you are starting with an idea or improving a live product, AlkaraTech can help you plan, build, launch, and grow it.</p>
     </div>
 
     <div class="tabs-wrap reveal" style="--d:.2s">
@@ -716,8 +739,8 @@
   <div class="wrap">
     <div class="section-head">
       <div class="pill emerald reveal"><span class="dot"></span>Clear examples of what we can build</div>
-      <h2 id="proof-title" class="reveal" style="--d:.08s">Example Product <span class="gradtext-cy">Solutions</span></h2>
-      <p class="reveal" style="--d:.16s">These examples show the types of products AlkaraTech can create. They are illustrative concepts, not client claims. Your features, cost, and timeline will depend on your scope.</p>
+      <h2 id="proof-title" class="display-head reveal" style="--d:.08s">Example Product <span class="hl-indigo">Solutions</span></h2>
+      <p class="lead-sub reveal" style="--d:.16s">These examples show the types of products AlkaraTech can create. They are illustrative concepts, not client claims. Your features, cost, and timeline will depend on your scope.</p>
     </div>
 
     <div class="folio-grid">
@@ -911,8 +934,8 @@
   <div class="wrap">
     <div class="section-head">
       <div class="pill violet reveal"><span class="dot"></span>Early planning estimate · no sign-up required</div>
-      <h2 id="estimator-title" class="reveal" style="--d:.08s">MVP Scope &amp; Timeline <span class="gradtext-vi">Estimator</span></h2>
-      <p class="reveal" style="--d:.16s">Select the features you may need to see an early delivery estimate. Your final scope, price, and schedule are confirmed after a project review.</p>
+      <h2 id="estimator-title" class="display-head reveal" style="--d:.08s">MVP Scope &amp; <span class="hl-green">Timeline</span> <span class="hl-indigo">Estimator</span></h2>
+      <p class="lead-sub reveal" style="--d:.16s">Select the features you may need to see an early delivery estimate. Your final scope, price, and schedule are confirmed after a project review.</p>
     </div>
 
     <div class="calc reveal" style="--d:.2s">
@@ -1000,8 +1023,8 @@
   <div class="wrap">
     <div class="section-head">
       <div class="pill coral reveal"><span class="dot"></span>Clear offers · written scope · no surprises</div>
-      <h2 id="pricing-title" class="reveal" style="--d:.08s">Choose the Right <span class="gradtext">Starting Point</span></h2>
-      <p class="reveal" style="--d:.16s">Start with a strategy call, a focused MVP, reusable starter code, or ongoing support. Final prices are confirmed in writing after the scope is reviewed.</p>
+      <h2 id="pricing-title" class="display-head reveal" style="--d:.08s">Choose the Right <span class="hl-amber">Starting Point</span></h2>
+      <p class="lead-sub reveal" style="--d:.16s">Start with a strategy call, a focused MVP, reusable starter code, or ongoing support. Final prices are confirmed in writing after the scope is reviewed.</p>
     </div>
 
     <div class="price-grid">
@@ -1079,8 +1102,8 @@
   <div class="wrap">
     <div class="section-head">
       <div class="pill reveal"><span class="dot"></span>A focused way to build</div>
-      <h2 id="compare-title" class="reveal" style="--d:.08s">Why Founders Choose <span class="gradtext">AlkaraTech</span></h2>
-      <p class="reveal" style="--d:.16s">AlkaraTech offers direct communication, a clear written scope, practical technology choices, and full ownership of the finished work.</p>
+      <h2 id="compare-title" class="display-head reveal" style="--d:.08s">Why Founders Choose <span class="hl-amber">AlkaraTech</span></h2>
+      <p class="lead-sub reveal" style="--d:.16s">AlkaraTech offers direct communication, a clear written scope, practical technology choices, and full ownership of the finished work.</p>
     </div>
 
     <div class="cmp-wrap reveal" style="--d:.2s">
@@ -1155,8 +1178,8 @@
   <div class="wrap">
     <div class="section-head">
       <div class="pill reveal"><span class="dot"></span>Clear answers for founders</div>
-      <h2 id="faq-title" class="reveal" style="--d:.08s">Frequently Asked <span class="gradtext-cy">Questions</span></h2>
-      <p class="reveal" style="--d:.16s">Here are simple answers to the questions founders often ask before starting a software project.</p>
+      <h2 id="faq-title" class="display-head reveal" style="--d:.08s">Frequently Asked <span class="hl-green">Questions</span></h2>
+      <p class="lead-sub reveal" style="--d:.16s">Here are simple answers to the questions founders often ask before starting a software project.</p>
     </div>
 
     <div class="faq-wrap reveal" style="--d:.2s" id="faqWrap">
@@ -1250,8 +1273,8 @@
      ============================================================ -->
 <section class="wrap" aria-labelledby="cta-title" style="padding-bottom:clamp(40px,6vw,80px)">
   <div class="cta-band reveal">
-    <h2 id="cta-title">Ready to Turn Your Idea into a <span class="gradtext">Working Product?</span></h2>
-    <p>Tell us what you want to build or improve. AlkaraTech will review your needs and recommend a practical next step, timeline, and technology plan.</p>
+    <h2 id="cta-title" class="display-head">Ready to Turn Your Idea into a <span class="hl-indigo">Working Product?</span></h2>
+    <p class="lead-sub">Tell us what you want to build or improve. AlkaraTech will review your needs and recommend a practical next step, timeline, and technology plan.</p>
     <div class="hero-ctas">
       <button class="btn btn-primary btn-lg magnetic" data-open="scope"><span class="shine"></span>
         Plan Your Project
@@ -1429,7 +1452,7 @@
 
       <div>
         <label style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Pick a time zone
-          <select id="tzSel" style="padding:12px 14px;border-radius:12px;background:rgba(6,9,18,.8);border:1px solid var(--line-2);color:var(--ink);font-size:.9rem">
+          <select id="tzSel" style="padding:12px 14px;border-radius:12px;background:var(--input-bg);border:1px solid var(--line-2);color:var(--ink);font-size:.9rem">
             <option>UTC — Coordinated Universal Time</option>
             <option>America/New_York — EST (UTC−5)</option>
             <option>America/Los_Angeles — PST (UTC−8)</option>

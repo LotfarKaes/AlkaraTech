@@ -169,17 +169,58 @@ var dashIO=new IntersectionObserver(function(en){
 },{threshold:.3});
 if($('#heroDash'))dashIO.observe($('#heroDash'));
 
-/* ---------- 3D tilt + glare ---------- */
+/* ---------- Global cursor light + glass tilt / glare ---------- */
 if(!reduceMotion&&window.matchMedia('(hover:hover)').matches){
-  $$('.tilt').forEach(function(card){
+  var root=document.documentElement;
+  var spotlight=$('#cursorSpotlight');
+  if(!spotlight){
+    spotlight=document.createElement('div');
+    spotlight.id='cursorSpotlight';
+    spotlight.className='cursor-spotlight';
+    spotlight.setAttribute('aria-hidden','true');
+    document.body.appendChild(spotlight);
+  }
+  var gridGlow=document.createElement('div');
+  gridGlow.className='bg-fx-grid-glow';
+  gridGlow.setAttribute('aria-hidden','true');
+  document.body.insertBefore(gridGlow,spotlight);
+  var glowPending=false,gx=0,gy=0;
+  function paintGlow(){
+    glowPending=false;
+    root.style.setProperty('--mx',gx+'px');
+    root.style.setProperty('--my',gy+'px');
+  }
+  window.addEventListener('mousemove',function(e){
+    gx=e.clientX;gy=e.clientY;
+    document.body.classList.add('has-pointer');
+    if(!glowPending){glowPending=true;requestAnimationFrame(paintGlow)}
+  },{passive:true});
+  document.documentElement.addEventListener('mouseleave',function(){
+    document.body.classList.remove('has-pointer');
+  });
+  var tiltSel='.tilt, .glass.hover-lift, .price-card.glass, .folio-card, .calc-panel.glass, #heroDash';
+  $$(tiltSel).forEach(function(card){
+    if(card.classList.contains('magnetic'))return;
+    card.classList.add('tilt');
+    if(!$('.tilt-glare',card)){
+      var glare=document.createElement('div');
+      glare.className='tilt-glare';
+      glare.setAttribute('aria-hidden','true');
+      card.appendChild(glare);
+    }
     card.addEventListener('mousemove',function(e){
       var r=card.getBoundingClientRect();
       var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-      var rx=(py-.5)*-6,ry=(px-.5)*7;
-      card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-3px)';
-      card.style.setProperty('--gx',(px*100)+'%');card.style.setProperty('--gy',(py*100)+'%');
+      var rx=(py-.5)*-5,ry=(px-.5)*6;
+      card.classList.add('is-glare-active');
+      card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-4px)';
+      card.style.setProperty('--gx',(px*100)+'%');
+      card.style.setProperty('--gy',(py*100)+'%');
     });
-    card.addEventListener('mouseleave',function(){card.style.transform=''});
+    card.addEventListener('mouseleave',function(){
+      card.classList.remove('is-glare-active');
+      card.style.transform='';
+    });
   });
 }
 

@@ -162,6 +162,25 @@ section{position:relative}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
+/* Site-wide cursor light (follows mouse; toggled via JS) */
+.cursor-spotlight{
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(0,245,212,.1),transparent 52%),
+    radial-gradient(900px circle at var(--mx,50%) var(--my,50%),rgba(123,44,191,.065),transparent 62%),
+    radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.04),transparent 70%);
+  opacity:0;transition:opacity .35s var(--ease);
+}
+body.has-pointer .cursor-spotlight{opacity:1}
+.bg-fx-grid-glow{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity .35s var(--ease);
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(120,140,220,.14),transparent 48%);
+  -webkit-mask-image:linear-gradient(rgba(0,0,0,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.9) 1px,transparent 1px);
+          mask-image:linear-gradient(rgba(0,0,0,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.9) 1px,transparent 1px);
+  -webkit-mask-size:56px 56px;mask-size:56px 56px;
+}
+body.has-pointer .bg-fx-grid-glow{opacity:.85}
+
 /* ============================================================
    GLASS CARDS + tilt glow
    ============================================================ */
@@ -175,7 +194,7 @@ section{position:relative}
 .tilt{transform-style:preserve-3d;will-change:transform}
 .tilt .tilt-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;z-index:3;
   background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(0,245,212,.13),transparent 42%)}
-.tilt:hover .tilt-glare{opacity:1}
+.tilt.is-glare-active .tilt-glare,.tilt:hover .tilt-glare{opacity:1}
 .card-glow-c::before,.card-glow-v::before,.card-glow-e::before,.card-glow-o::before{
   content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;z-index:-1;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);

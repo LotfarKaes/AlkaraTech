@@ -1,6 +1,6 @@
 /* AlkaraTech — interaction engine (from reference) */
 /* ============================================================
-   NOVA FORGE Studio — interaction engine
+   Alkara Tech Studio — interaction engine
    (vanilla JS equivalent of the framer-motion / React behaviors)
    ============================================================ */
 document.addEventListener('DOMContentLoaded', function () {

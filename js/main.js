@@ -1,7 +1,6 @@
-/* AlkaraTech — interaction engine (from reference) */
+/* AlkaraTech — interaction engine */
 /* ============================================================
-   Alkara Tech Studio — interaction engine
-   (vanilla JS equivalent of the framer-motion / React behaviors)
+   Accessible interactions for the AlkaraTech website
    ============================================================ */
 document.addEventListener('DOMContentLoaded', function () {
 'use strict';
@@ -120,7 +119,7 @@ if(bookFormEl) bookFormEl.addEventListener('submit',function(e){
   if(!selSlot){toast('Pick a time slot first ⚡');return}
   if(!f.bname.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.bemail.value)){toast('Add your name and a valid email to reserve.');return}
   $('#bookFlow').style.display='none';
-  $('#bookDoneMsg').textContent='Calendar invite and receipt for '+selSlot+' are on their way to '+f.bemail.value.trim()+'. Come with your hardest architecture questions — that is what the hour is for.';
+  $('#bookDoneMsg').textContent='Your request for '+selSlot+' is ready for '+f.bemail.value.trim()+'. Connect this form to a calendar service before launch to send and confirm the booking.';
   $('#bookDone').style.display='flex';
 });
 
@@ -235,7 +234,7 @@ function recalc(){
   if(n>=6){lo=Math.round(lo*.94);hi=Math.round(hi*.95)}
   var daysEl=$('#estDays'),priceEl=$('#estPrice');
   var prevD=daysEl.dataset.v,prevP=priceEl.dataset.v;
-  var newD=dLo+'–'+dHi,newP=fmtMoney(lo)+' – '+fmtMoney(hi);
+  var newD=dLo+'–'+dHi,newP='[PRICE RANGE]';
   if(prevD!==newD||prevP!==newP){
     daysEl.innerHTML=dLo+'–'+dHi+' <span style="font-size:.42em;color:var(--ink-3)">DAYS</span>';
     priceEl.textContent=newP;
@@ -256,46 +255,46 @@ feats.forEach(function(f){
 recalc();
 $('#calcSubmit').addEventListener('click',function(){
   var em=$('#calcEmail');
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){toast('Enter a valid email to receive your blueprint.');em.focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){toast('Enter a valid email to request a project review.');em.focus();return}
   var n=feats.filter(function(f){return f.classList.contains('on')}).length;
   $('#calcOkScope').textContent=n+' feature'+(n===1?'':'s');
   $('#calcOk').classList.add('show');
   em.value='';
-  toast('Blueprint request received ⚡ Check your inbox in ~5 minutes.');
+  toast('Project review request is ready. Connect the form before launch to receive it.');
 });
 
-/* ---------- Portfolio case studies ---------- */
+/* ---------- Illustrative product examples ---------- */
 var CASES={
-  p1:{tag:'B2B SaaS · Lead Intelligence',title:'LeadForge — B2B Lead Intelligence',
+  p1:{tag:'Illustrative concept · B2B SaaS',title:'Example: B2B Lead Intelligence',
     stack:['Next.js','TypeScript','PostgreSQL','Stripe','AWS'],
-    intro:'A multi-tenant lead intelligence SaaS for outbound sales teams: AI-powered enrichment, credit-based metering and a real-time scoring dashboard. Built end-to-end in a single 14-day sprint.',
-    rows:[['Time to launch','14 days (fixed scope held)'],['Architecture','Next.js App Router + TypeScript, PostgreSQL RLS multi-tenancy, Stripe metered billing'],['API performance','p95 < 180ms across 40+ endpoints'],['Business outcome','2,400 accounts and $18k MRR within the first month of launch'],['Lighthouse','99 Performance / 100 SEO / 100 Accessibility']],
-    quote:'We priced three agencies before this. All quoted 4–6 months. This shipped in two weeks and scaled past our first thousand users without a single re-architecture." — GTM lead, LeadForge'},
-  p2:{tag:'HealthTech · Practice Management',title:'ClinicSuite — Practice Management',
+    intro:'A product concept for sales teams that need one place to research leads, track usage, and review lead quality.',
+    rows:[['Core users','Sales and growth teams'],['Possible architecture','Next.js, TypeScript, PostgreSQL, and Stripe'],['Key workflow','Import leads, enrich records, score fit, and export approved contacts'],['Important controls','Team roles, usage limits, audit history, and data-quality checks']],
+    note:'Illustrative example only. Final features, technology, cost, and delivery time depend on the approved scope.'},
+  p2:{tag:'Illustrative concept · HealthTech',title:'Example: Practice Management',
     stack:['C# .NET 8','React','SQL Server','Azure'],
-    intro:'A healthcare group was running eleven clinics on a 2015 PHP monolith that collapsed every Monday peak. We rebuilt it as a typed C#/React platform with a contractual zero-SEO-loss migration.',
-    rows:[['Time to launch','21 days full migration (phased, parallel-run)'],['Architecture','C# .NET 8 Web API, React 19 frontend, SQL Server with EF Core'],['SEO protection','Full 301 redirect map — 0% organic traffic loss at cutover'],['Performance','3.2× faster page loads, 62% fewer server errors'],['Business outcome','40,000+ appointments/year across 11 clinics, zero data-loss incidents']],
-    quote:'Monday-morning crashes disappeared the week we switched. Staff noticed before patients did." — Operations director, ClinicSuite'},
-  p3:{tag:'AI Wrapper · Support Automation',title:'CopilotDesk — AI Support Agent',
-    stack:['Next.js','OpenAI','Claude','Pinecone','Resend'],
-    intro:'A custom AI support agent trained on company docs, pricing pages and past tickets — with instant calendar booking and CRM sync. Built to prove AI support could actually resolve, not deflect.',
-    rows:[['Time to launch','9 days from kickoff to live traffic'],['Architecture','Next.js streaming chat, RAG over Pinecone, GPT-4o + Claude fallback routing'],['Deflection rate','68% of tickets resolved without a human'],['Cost efficiency','<$0.04 average cost per conversation'],['Business outcome','Support headcount plan reduced from 4 hires to 1']],
-    quote:'It answers our hardest pricing questions better than our newest hire did in month three." — Founder, CopilotDesk'},
-  p4:{tag:'E-commerce · Programmatic SEO',title:'ArtisanDirect — Programmatic Storefront',
+    intro:'A practice-management concept with appointment booking, patient access, staff tools, and a careful path away from an older system.',
+    rows:[['Core users','Patients, practitioners, and operations staff'],['Possible architecture','C#/.NET API, React, SQL Server, and Azure'],['Key workflow','Book appointments, manage schedules, and share approved information'],['Important controls','Role-based access, audit logs, migration checks, and privacy review']],
+    note:'Illustrative example only. Healthcare projects require a separate security, privacy, and compliance review.'},
+  p3:{tag:'Illustrative concept · AI support',title:'Example: AI Support Assistant',
+    stack:['Next.js','OpenAI','Claude','Vector DB','Resend'],
+    intro:'An AI assistant concept that answers from approved business content, gathers useful context, and hands complex questions to a person.',
+    rows:[['Core users','Website visitors and support teams'],['Possible architecture','Next.js, an approved AI provider, a knowledge store, and CRM integration'],['Key workflow','Ask, find approved information, answer clearly, or request human help'],['Important controls','Source citations, topic limits, privacy rules, and conversation review']],
+    note:'Illustrative example only. AI output must be tested, monitored, and limited to approved use cases.'},
+  p4:{tag:'Illustrative concept · E-commerce',title:'Example: Programmatic Storefront',
     stack:['Next.js','ISR','PHP API','Cloudflare','Stripe'],
-    intro:'A marketplace for artisan goods where the growth engine IS the product: a Next.js ISR programmatic SEO system generating and interlinking 98,000 product pages, each individually indexed.',
-    rows:[['Time to launch','16 days for platform + engine v1'],['Architecture','Next.js ISR page engine, PHP catalog API, edge-cached templates'],['SEO scale','98,000+ indexed pages, auto-generated sitemaps & internal links'],['Checkout','+41% conversion vs. the old Shopify theme'],['Performance','1.1s LCP on 4G mobile']],
-    quote:'Organic revenue compounds every month while we sleep. The SEO engine paid for itself in week five." — Co-founder, ArtisanDirect'},
-  p5:{tag:'Fintech · Freelancer Billing',title:'InvoicePilot — Freelancer Billing',
+    intro:'An e-commerce concept that turns structured catalogue data into useful product and category pages with consistent quality controls.',
+    rows:[['Core users','Buyers, sellers, and catalogue managers'],['Possible architecture','Next.js, a catalogue API, edge caching, and Stripe'],['Key workflow','Manage products, publish useful pages, browse the catalogue, and complete checkout'],['Important controls','Content quality, canonical URLs, stock data, and sitemap management']],
+    note:'Illustrative example only. Search performance depends on content quality, competition, authority, and ongoing maintenance.'},
+  p5:{tag:'Illustrative concept · Billing',title:'Example: Freelancer Billing',
     stack:['Vue.js','TypeScript','Laravel PHP','MySQL','Stripe'],
-    intro:'Subscription invoicing for freelancers who hate invoicing: recurring billing, automatic dunning emails and a Vue.js dashboard with real-time payment feeds.',
-    rows:[['Time to launch','12 days MVP, then monthly partner sprints'],['Architecture','Vue 3 + TypeScript SPA, Laravel PHP API, MySQL'],['Reliability','99.98% uptime across 12 months'],['Business outcome','900+ paying freelancers, $2.1M invoiced through the platform'],['Billing','Stripe Connect with automated dunning cut failed payments 34%']],
-    quote:'Dunning alone recovered a full month of revenue in the first quarter." — Founder, InvoicePilot'},
-  p6:{tag:'Logistics · Telematics',title:'FleetLens — Telematics Dashboard',
+    intro:'A billing concept for freelancers who need recurring invoices, payment status, reminders, and a simple client view.',
+    rows:[['Core users','Freelancers, small teams, and their clients'],['Possible architecture','Vue, TypeScript, Laravel, MySQL, and Stripe'],['Key workflow','Create an invoice, send it, track payment, and follow up when needed'],['Important controls','Tax settings, payment events, access rules, and reliable email delivery']],
+    note:'Illustrative example only. Payment and tax requirements must be reviewed for the countries where the product operates.'},
+  p6:{tag:'Illustrative concept · Logistics',title:'Example: Fleet Operations Dashboard',
     stack:['C# .NET','React','SignalR','Redis','TimescaleDB'],
-    intro:'Real-time fleet telemetry: 14,000 GPS events per day ingested through hardened C#/.NET webhook pipelines, streamed live to a React operations dashboard with geofencing alerts.',
-    rows:[['Time to launch','18 days build + hardening'],['Architecture','C# .NET webhook ingest with idempotency + retry queues, SignalR live streaming'],['Throughput','14,000 events/day at 28ms average processing'],['Reliability','0 missed webhook events since launch (dead-letter queue on standby, never used)'],['Ops impact','Geofence alerts cut unauthorized route usage 22%']],
-    quote:'We can finally see the fleet live. Dispatch stopped guessing three weeks in." — Fleet manager, FleetLens'}
+    intro:'A logistics concept that receives vehicle events, presents live activity, and alerts staff when an important rule is triggered.',
+    rows:[['Core users','Dispatchers, fleet managers, and support teams'],['Possible architecture','C#/.NET, React, SignalR, Redis, and a time-series database'],['Key workflow','Receive events, validate data, update the live view, and create alerts'],['Important controls','Retries, duplicate protection, access rules, and event history']],
+    note:'Illustrative example only. Capacity and performance targets are confirmed after expected data volume is known.'}
 };
 $$('.folio-card').forEach(function(card){
   card.addEventListener('click',function(){
@@ -310,7 +309,7 @@ $$('.folio-card').forEach(function(card){
       '<p style="color:var(--ink-2);font-size:.92rem;margin:10px 0 18px">'+d.intro+'</p>'+
       '<div class="badges" style="margin-bottom:20px">'+badges+'</div>'+
       '<div style="background:rgba(6,9,18,.6);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:18px">'+rows+'</div>'+
-      '<blockquote style="border-left:3px solid var(--cyan);padding:6px 0 6px 16px;color:var(--ink-2);font-size:.88rem;font-style:italic">'+d.quote+'</blockquote>';
+      '<p style="border-left:3px solid var(--cyan);padding:6px 0 6px 16px;color:var(--ink-2);font-size:.88rem">'+d.note+'</p>';
     openLayer($('#folioModal'));
   });
 });

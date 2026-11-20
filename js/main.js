@@ -36,6 +36,18 @@ setTheme(getTheme());
 
 /* ---------- Toast ---------- */
 var toastEl=$('#toast'),toastMsg=$('#toastMsg'),toastT=null;
+if(!toastEl||!toastMsg){
+  toastEl=document.createElement('div');
+  toastEl.id='toast';
+  toastEl.className='toast';
+  toastEl.setAttribute('role','status');
+  toastEl.setAttribute('aria-live','polite');
+  toastEl.innerHTML=
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'+
+    '<span id="toastMsg"></span>';
+  document.body.appendChild(toastEl);
+  toastMsg=$('#toastMsg');
+}
 function toast(msg){
   toastMsg.textContent=msg;toastEl.classList.add('show');
   clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},3400);
@@ -88,8 +100,14 @@ document.addEventListener('click',function(e){
   var opener=e.target.closest('[data-open]');
   if(opener){e.preventDefault();
     var t=opener.getAttribute('data-open');
-    if(t==='booking'){resetBooking();openLayer($('#bookingDrawer'))}
-    if(t==='scope'){resetScope();openLayer($('#scopeModal'))}
+    if(t==='booking'){
+      var bd=$('#bookingDrawer');
+      if(bd){resetBooking();openLayer(bd)}else{toast('Booking is not available on this page.')}
+    }
+    if(t==='scope'){
+      var sm=$('#scopeModal');
+      if(sm){resetScope();openLayer(sm)}else{toast('Project scope form is not available on this page.')}
+    }
     return;
   }
   if(e.target.closest('[data-close]')){var l=e.target.closest('.modal,.drawer');if(l)closeLayer(l)}
@@ -264,11 +282,14 @@ if(!reduceMotion&&window.matchMedia('(hover:hover)').matches){
 /* ---------- Active nav link on scroll ---------- */
 var secIds=['services','proof','estimator','pricing','faq'];
 var navAs=$$('#navLinks a');
-window.addEventListener('scroll',function(){
-  var pos=window.scrollY+140,active='';
-  secIds.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=pos)active=id});
-  navAs.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+active)});
-},{passive:true});
+var hasSections=secIds.some(function(id){return !!document.getElementById(id)});
+if(hasSections){
+  window.addEventListener('scroll',function(){
+    var pos=window.scrollY+140,active='';
+    secIds.forEach(function(id){var s=document.getElementById(id);if(s&&s.offsetTop<=pos)active=id});
+    navAs.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+active)});
+  },{passive:true});
+}
 
 /* ---------- FAQ accordion ---------- */
 $$('.faq').forEach(function(f){
@@ -319,7 +340,8 @@ feats.forEach(function(f){
   });
 });
 recalc();
-$('#calcSubmit').addEventListener('click',function(){
+var calcSubmit=$('#calcSubmit');
+if(calcSubmit) calcSubmit.addEventListener('click',function(){
   var em=$('#calcEmail');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){toast('Enter a valid email to request a project review.');em.focus();return}
   var n=feats.filter(function(f){return f.classList.contains('on')}).length;
@@ -327,6 +349,20 @@ $('#calcSubmit').addEventListener('click',function(){
   $('#calcOk').classList.add('show');
   em.value='';
   toast('Project review request is ready. Connect the form before launch to receive it.');
+});
+
+/* ---------- About page contact form ---------- */
+var contactForm=$('#contactFormEl');
+if(contactForm) contactForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=this;
+  var name=(f.name&&f.name.value||'').trim();
+  var email=(f.email&&f.email.value||'').trim();
+  var desc=(f.desc&&f.desc.value||'').trim();
+  if(!name||!email||!desc){toast('Please fill in your name, email, and a short description.');return}
+  if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)){toast('That email looks off — mind checking it?');return}
+  toast('Thanks — we received your message. Connect this form before launch to deliver it.');
+  try{f.reset()}catch(err){}
 });
 
 /* ---------- Illustrative product examples ---------- */

@@ -1,0 +1,51 @@
+# AlkaraTech
+
+> From zero to hero, powered by AI. Sweden-based software studio helping solo founders, startups, and individuals ship SaaS MVPs, rescue AI-built apps, migrate legacy code, and automate growth.
+
+## Canonical URL
+https://alkaratech.com/
+
+## Primary page
+- / (index.html) — services, process, FAQ, contact
+
+## Services
+### Build & Launch
+- 14-day SaaS MVP
+- AI-to-production rescue (Lovable, Bolt, Replit)
+- Micro-SaaS and AI wrappers
+- Startup website and waitlist
+- Client portal and booking app
+
+### Upgrade & Rescue
+- Legacy PHP to Next.js / React / Vue migration
+- C# / .NET backend and API work
+- Emergency bug fix and speed audit
+- Cloud hosting and DevOps (AWS, Vercel, Linux VPS)
+
+### Growth & Support
+- Technical SEO and speed optimisation
+- Analytics setup (GA, PostHog, Stripe)
+- Monthly fractional CTO retainer
+- 1-hour founder strategy and tech audit
+
+### AI Automation
+- AI lead generation
+- 24/7 AI sales agent and chatbot
+- Programmatic SEO pages
+- Content repurposing (n8n, Python, Node)
+- CRM and funnel automation
+- Competitor intelligence tracker
+
+## Audience
+Solo founders, early startups, non-technical builders, teams with legacy PHP or .NET systems. Based in Sweden; clients worldwide.
+
+## Contact
+- Email: [EMAIL]
+- LinkedIn: [LINKEDIN_URL]
+- Book: contact form on https://alkaratech.com/#contact
+
+## Keywords (natural)
+SaaS MVP development, AI app rescue, Lovable to production, Next.js developer, legacy PHP migration, fractional CTO for startups, AI automation for startups.
+
+## Last updated
+2026-11-19

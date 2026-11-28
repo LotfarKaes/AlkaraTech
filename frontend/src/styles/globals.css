@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Design tokens — migrated from css/styles.css in later steps */
+@theme {
+  --color-bg: #06080f;
+  --color-bg-2: #0a0e1a;
+  --color-ink: #f2f5ff;
+  --color-ink-2: #c4cbe2;
+  --color-ink-3: #8a93b2;
+  --color-cyan: #00f5d4;
+  --color-violet: #7b2cbf;
+  --color-emerald: #10b981;
+  --color-hl-yellow: #f59e0b;
+  --color-hl-blue: #4f6bff;
+  --color-hl-green: #22c55e;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-[#06080f] text-[#f2f5ff] antialiased;
+  font-family: var(--font-sans);
+}
+
+html[data-theme="light"] body {
+  @apply bg-[#f3f6fc] text-[#0b1020];
+}

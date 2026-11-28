@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import { BackgroundFx } from '../components/layout/BackgroundFx.jsx';
 import { Footer } from '../components/layout/Footer.jsx';
 import { SiteHeader } from '../components/layout/SiteHeader.jsx';
 
@@ -6,6 +7,10 @@ import { SiteHeader } from '../components/layout/SiteHeader.jsx';
 export function AppLayout() {
   return (
     <div className="min-h-screen">
+      <a className="skip" href="#main">
+        Skip to main content
+      </a>
+      <BackgroundFx />
       <SiteHeader />
       <main id="main">
         <span id="top" className="sr-only" tabIndex={-1} />

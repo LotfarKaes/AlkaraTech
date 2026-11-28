@@ -17,7 +17,7 @@ This guide rebuilds the current **static** site (`index.html`, `about.html`, `cs
 | **2** ✅ | Tailwind theme (dark/light) + fonts | Design tokens, `data-theme`, global CSS |
 | **3** ✅ | Layout: Navbar, Footer, mobile menu | `AppLayout`, React Router, composition |
 | **4** ✅ | UI kit: Button, GlassCard, Pill, Modal | Reusable components + Tailwind patterns |
-| **5** | Home — Hero + background FX | Port hero, cursor glow, motion preferences |
+| **5** ✅ | Home — Hero + background FX | Port hero, cursor glow, motion preferences |
 | **6** | Home — Services tabs + cards | State, tabs, feature folders |
 | **7** | Home — Portfolio, Estimator, Pricing | Larger feature modules + shared data in `lib/` |
 | **8** | About page + contact form | Second route, form handling, validation |
@@ -294,14 +294,74 @@ Open `/` → scroll to **Open modal demo** → try pill/button rows and glass ca
 
 ---
 
-## Step 5 — (next) Home — Hero + background FX
+## Step 5 — Home: Hero + background FX (DONE)
 
-Port the hero section, dashboard visual, mesh/orbs, and cursor spotlight into `features/hero/`.
+### What we did
 
-**When ready, reply: `Step 5`**
+1. **`BackgroundFx`** in `AppLayout` — orbs, noise, grid (matches root `index.html`).
+2. **`useCursorSpotlight`** — sets `--mx` / `--my`, `body.has-pointer`, grid glow layer.
+3. **`features/hero/HeroSection.jsx`** — copy, CTAs, trust row.
+4. **`features/hero/HeroDashboard.jsx`** — 3D dashboard, chips, animated bars, sprint steps.
+5. **Hooks:** `useScrollReveal`, `useTilt`, `useMagnetic`, `useCountUp`, `useHashScroll`.
+6. **CSS:** `background.css`, `hero.css`, `motion.css` (reveal + tilt + skip link).
+7. **`js-ready`** on `<html>` — headline line animation (same as static `main.js`).
+8. **Hash nav** — temporary section placeholders + smooth scroll to `#services`, etc.
+
+### File map
+
+```
+features/hero/
+  HeroSection.jsx      ← left column + composes dashboard
+  HeroDashboard.jsx    ← right column visual
+hooks/
+  useCursorSpotlight.js
+  useScrollReveal.js
+  useTilt.js
+  useMagnetic.js
+  useCountUp.js
+  useHashScroll.js
+styles/
+  background.css
+  hero.css
+  motion.css
+```
+
+### How motion respects accessibility
+
+Each hook checks:
+
+- `prefers-reduced-motion: reduce` → skip animations
+- `(hover: hover)` → skip tilt / magnetic / cursor on touch-only devices
+
+### Try it
+
+```powershell
+npm run dev
+```
+
+- Move the mouse — soft cyan/violet spotlight follows the cursor.
+- Hover the dashboard — 3D tilt + glare.
+- Scroll down — hero elements with `.reveal` fade/slide in.
+- Watch **14** count up when the dashboard enters view.
+- Click **Services** in the nav — scrolls to the Step 6 placeholder.
+
+### Checklist — confirm Step 5
+
+- [ ] Hero looks close to static `index.html` (two columns, floating chips).
+- [ ] Light/dark theme still updates orbs and dash surfaces.
+- [ ] Magnetic CTAs nudge toward the cursor (desktop).
+- [ ] You know hero code lives under `features/hero/`, not inside `HomePage.jsx`.
 
 ---
 
-## Steps 6–10 (preview only)
+## Step 6 — (next) Home — Services tabs + cards
+
+Build the four-pillar tab hub in `features/services/`.
+
+**When ready, reply: `Step 6`**
+
+---
+
+## Steps 7–10 (preview only)
 
 Details will be filled in as we complete each step. See the roadmap table at the top.

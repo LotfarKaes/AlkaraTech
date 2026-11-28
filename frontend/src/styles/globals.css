@@ -3,6 +3,9 @@
 @import './typography.css';
 @import './layout.css';
 @import './ui.css';
+@import './background.css';
+@import './hero.css';
+@import './motion.css';
 
 /* Bridge CSS variables → Tailwind utilities (bg-bg, text-ink, text-cyan, …) */
 @theme {

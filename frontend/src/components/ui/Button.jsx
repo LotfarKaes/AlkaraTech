@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import { cn } from '../../lib/cn.js';
 
 const VARIANTS = {
@@ -15,32 +16,27 @@ const SIZES = {
 
 /**
  * AlkaraTech button — maps to `.btn` styles from the static site.
- *
- * @example
- * <Button variant="primary" size="sm" iconLeft={<IconWarn />}>Book call</Button>
  */
-export function Button({
-  children,
-  className,
-  variant = 'primary',
-  size = 'md',
-  block = false,
-  shine = false,
-  iconLeft,
-  iconRight,
-  type = 'button',
-  ...props
-}) {
+export const Button = forwardRef(function Button(
+  {
+    children,
+    className,
+    variant = 'primary',
+    size = 'md',
+    block = false,
+    shine = false,
+    iconLeft,
+    iconRight,
+    type = 'button',
+    ...props
+  },
+  ref,
+) {
   return (
     <button
+      ref={ref}
       type={type}
-      className={cn(
-        'btn',
-        VARIANTS[variant],
-        SIZES[size],
-        block && 'btn-block',
-        className,
-      )}
+      className={cn('btn', VARIANTS[variant], SIZES[size], block && 'btn-block', className)}
       {...props}
     >
       {shine && (
@@ -53,4 +49,4 @@ export function Button({
       {iconRight}
     </button>
   );
-}
+});

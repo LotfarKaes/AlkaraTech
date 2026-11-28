@@ -1,0 +1,88 @@
+/* Scroll-reveal (static site uses class .in when visible) */
+
+.reveal,
+.reveal-l,
+.reveal-r,
+.reveal-z {
+  opacity: 1;
+  transform: none;
+}
+html.js-ready .reveal:not(.in) {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+html.js-ready .reveal-l:not(.in) {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+html.js-ready .reveal-r:not(.in) {
+  opacity: 0;
+  transform: translateX(40px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+html.js-ready .reveal-z:not(.in) {
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.reveal.in,
+.reveal-l.in,
+.reveal-r.in,
+.reveal-z.in {
+  opacity: 1;
+  transform: none;
+}
+
+.tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt .tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 3;
+  background: radial-gradient(
+    420px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(0, 245, 212, var(--tilt-glare)),
+    transparent 42%
+  );
+}
+.tilt.is-glare-active .tilt-glare,
+.tilt:hover .tilt-glare {
+  opacity: 1;
+}
+
+.skip {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 2000;
+  padding: 11px 18px;
+  border-radius: 12px;
+  background: var(--cyan);
+  color: #04231b;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: top 0.3s;
+}
+.skip:focus {
+  top: 14px;
+}

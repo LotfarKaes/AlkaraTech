@@ -1,11 +1,9 @@
 # features/
 
-One folder per major site area. Each feature owns its section components + small helpers.
+Large page sections — one folder per area.
 
-Planned:
-
-- `hero/` — dashboard visual, counters
-- `services/` — tabs + service cards
-- `portfolio/` — example work grid
-- `estimator/` — MVP calculator
-- `pricing/`, `compare/`, `faq/`, `contact/`
+| Folder | Step | Contents |
+|--------|------|----------|
+| `hero/` | 5 | `HeroSection`, `HeroDashboard` (landing hero + 3D dash) |
+| `home/` | 5+ | `SectionAnchors` (temp hash targets), `UiKitShowcase` |
+| `services/` | 6 | Tab hub + cards (coming) |

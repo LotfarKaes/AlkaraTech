@@ -1,6 +1,5 @@
 /** Scroll targets for nav hash links until Steps 6–7 replace with real sections. */
 const PLACEHOLDERS = [
-  { id: 'services', label: 'Services — Step 6' },
   { id: 'proof', label: 'Example work — Step 7' },
   { id: 'estimator', label: 'MVP estimator — Step 7' },
   { id: 'pricing', label: 'Pricing — Step 7' },

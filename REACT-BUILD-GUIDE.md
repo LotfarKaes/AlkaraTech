@@ -18,7 +18,7 @@ This guide rebuilds the current **static** site (`index.html`, `about.html`, `cs
 | **3** ✅ | Layout: Navbar, Footer, mobile menu | `AppLayout`, React Router, composition |
 | **4** ✅ | UI kit: Button, GlassCard, Pill, Modal | Reusable components + Tailwind patterns |
 | **5** ✅ | Home — Hero + background FX | Port hero, cursor glow, motion preferences |
-| **6** | Home — Services tabs + cards | State, tabs, feature folders |
+| **6** ✅ | Home — Services tabs + cards | State, tabs, feature folders |
 | **7** | Home — Portfolio, Estimator, Pricing | Larger feature modules + shared data in `lib/` |
 | **8** | About page + contact form | Second route, form handling, validation |
 | **9** | Compare, FAQ, modals, booking drawer | Port `main.js` behaviour into hooks + context |
@@ -343,7 +343,7 @@ npm run dev
 - Hover the dashboard — 3D tilt + glare.
 - Scroll down — hero elements with `.reveal` fade/slide in.
 - Watch **14** count up when the dashboard enters view.
-- Click **Services** in the nav — scrolls to the Step 6 placeholder.
+- Click **Services** in the nav — scrolls to the real services section.
 
 ### Checklist — confirm Step 5
 
@@ -354,14 +354,59 @@ npm run dev
 
 ---
 
-## Step 6 — (next) Home — Services tabs + cards
+## Step 6 — Home: Services tabs + cards (DONE)
 
-Build the four-pillar tab hub in `features/services/`.
+### What we did
 
-**When ready, reply: `Step 6`**
+1. **`lib/servicesData.js`** — all four tab pillars + **15 service cards** (copy from static `index.html`). Edit pricing/copy here, not in JSX.
+2. **`features/services/ServicesSection.jsx`** — tablist UI with React `useState` for the active panel (replaces `js/main.js` tab click handler).
+3. **`features/services/ServiceCard.jsx`** — one card layout: icon, features, badges, price, CTA button.
+4. **`styles/services.css`** — tab bar, panels, `svc-grid`, `svc-card` (ported from `css/styles.css`).
+5. **`hooks/useTiltGroup.js`** — re-attaches tilt on cards when you switch tabs.
+6. **Keyboard** — Arrow Left/Right, Home, End move focus between tabs.
+7. **`HomePage`** — `<ServicesSection id="services" />` after the hero.
+
+### Data → UI pattern
+
+```
+servicesData.js     ServicesSection          ServiceCard
+     │                     │                      │
+  tab metadata      maps tabs → buttons      maps card → article
+  cards[] array     picks active panel       glow / accent / CTA
+```
+
+### Tab state (the core React idea)
+
+```jsx
+const [activeKey, setActiveKey] = useState('launch');
+// Only the panel where tab.key === activeKey gets class "active" and no `hidden`
+```
+
+### Try it
+
+```powershell
+npm run dev
+```
+
+Scroll to **Four ways we can help** → click **Upgrade & Rescue** → cards swap with panel animation. Hover a card for lift + tilt.
+
+### Checklist — confirm Step 6
+
+- [ ] Four tabs switch panels without full page reload
+- [ ] Growth & Support tab shows **3** cards in a row on wide screens (`cols-3`)
+- [ ] Changing tabs still allows card tilt (desktop)
+- [ ] You know to edit service text in `lib/servicesData.js`
 
 ---
 
-## Steps 7–10 (preview only)
+## Step 7 — (next) Home — Portfolio, Estimator, Pricing
+
+Port proof grid, MVP calculator, and pricing cards into `features/`.
+
+**When ready, reply: `Step 7`**
+
+---
+
+## Steps 8–10 (preview only)
 
 Details will be filled in as we complete each step. See the roadmap table at the top.

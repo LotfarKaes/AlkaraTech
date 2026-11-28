@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { HeroSection } from '../features/hero/HeroSection.jsx';
+import { ServicesSection } from '../features/services';
 import { SectionAnchors } from '../features/home/SectionAnchors.jsx';
 import { UiKitShowcase } from '../features/home/UiKitShowcase.jsx';
 import { useHashScroll } from '../hooks/useHashScroll.js';
@@ -17,6 +18,7 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
+      <ServicesSection />
       <SectionAnchors />
       <UiKitShowcase />
     </>

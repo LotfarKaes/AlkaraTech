@@ -6,6 +6,8 @@
 @import './background.css';
 @import './hero.css';
 @import './motion.css';
+@import './sections.css';
+@import './services.css';
 
 /* Bridge CSS variables → Tailwind utilities (bg-bg, text-ink, text-cyan, …) */
 @theme {

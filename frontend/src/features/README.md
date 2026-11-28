@@ -6,4 +6,4 @@ Large page sections — one folder per area.
 |--------|------|----------|
 | `hero/` | 5 | `HeroSection`, `HeroDashboard` (landing hero + 3D dash) |
 | `home/` | 5+ | `SectionAnchors` (temp hash targets), `UiKitShowcase` |
-| `services/` | 6 | Tab hub + cards (coming) |
+| `services/` | 6 | `ServicesSection`, tab panels, `ServiceCard`, `lib/servicesData.js` |

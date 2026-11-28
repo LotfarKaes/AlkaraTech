@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
 import { HeroSection } from '../features/hero/HeroSection.jsx';
 import { ServicesSection } from '../features/services';
+import { PortfolioSection } from '../features/portfolio';
+import { EstimatorSection } from '../features/estimator';
+import { PricingSection } from '../features/pricing';
 import { SectionAnchors } from '../features/home/SectionAnchors.jsx';
 import { UiKitShowcase } from '../features/home/UiKitShowcase.jsx';
 import { useHashScroll } from '../hooks/useHashScroll.js';
@@ -19,6 +22,9 @@ export function HomePage() {
     <>
       <HeroSection />
       <ServicesSection />
+      <PortfolioSection />
+      <EstimatorSection />
+      <PricingSection />
       <SectionAnchors />
       <UiKitShowcase />
     </>

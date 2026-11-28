@@ -19,7 +19,7 @@ This guide rebuilds the current **static** site (`index.html`, `about.html`, `cs
 | **4** ✅ | UI kit: Button, GlassCard, Pill, Modal | Reusable components + Tailwind patterns |
 | **5** ✅ | Home — Hero + background FX | Port hero, cursor glow, motion preferences |
 | **6** ✅ | Home — Services tabs + cards | State, tabs, feature folders |
-| **7** | Home — Portfolio, Estimator, Pricing | Larger feature modules + shared data in `lib/` |
+| **7** ✅ | Home — Portfolio, Estimator, Pricing | Larger feature modules + shared data in `lib/` |
 | **8** | About page + contact form | Second route, form handling, validation |
 | **9** | Compare, FAQ, modals, booking drawer | Port `main.js` behaviour into hooks + context |
 | **10** | SEO, assets, build, deploy notes | `public/`, meta, production build, Vercel |
@@ -399,11 +399,59 @@ Scroll to **Four ways we can help** → click **Upgrade & Rescue** → cards swa
 
 ---
 
-## Step 7 — (next) Home — Portfolio, Estimator, Pricing
+## Step 7 — Home: Portfolio, Estimator, Pricing (DONE)
 
-Port proof grid, MVP calculator, and pricing cards into `features/`.
+### What we did
 
-**When ready, reply: `Step 7`**
+1. **`lib/portfolioData.js`** — six portfolio cards + `PORTFOLIO_CASES` modal copy (from `index.html` + `js/main.js`).
+2. **`lib/estimator.js`** — `ESTIMATOR_FEATURES`, `computeEstimate()`, `isValidEmail()` (same math as `main.js` `recalc`).
+3. **`lib/pricingData.js`** — four productized offers with perks and CTA metadata.
+4. **`features/portfolio/`** — `FolioPreview`, `FolioCard`, `PortfolioSection` + case-study `Modal`.
+5. **`features/estimator/`** — feature toggles (`useState` + `Set`), live readout, email → success message.
+6. **`features/pricing/`** — `PriceCard`, `PricingSection` (flagship “Most Popular” card included).
+7. **`styles/portfolio.css`**, **`estimator.css`**, **`pricing.css`** — imported from `globals.css`.
+8. **`HomePage`** — mounts the three sections after Services; placeholder anchors removed for `proof`, `estimator`, `pricing`.
+
+### Feature folder pattern
+
+```
+lib/fooData.js  →  pure data + helpers (no JSX)
+features/foo/   →  section + smaller presentational pieces
+```
+
+### Estimator state (React version of `.feat.on`)
+
+```jsx
+const [selected, setSelected] = useState(() => new Set(['auth', 'stripe']));
+const estimate = useMemo(() => computeEstimate(selected), [selected]);
+```
+
+### Try it
+
+```powershell
+cd frontend
+npm run dev
+```
+
+- Scroll to **Example Product Solutions** → click a card → modal details.
+- **MVP Estimator** → toggle features; bar and days update; valid email shows the green ok message.
+- **Pricing** → four cards, flagship highlight in the middle.
+
+### Checklist — confirm Step 7
+
+- [ ] Portfolio grid shows 6 cards with mini-browser previews
+- [ ] Estimator defaults to auth + Stripe on; bundle note updates with selection count
+- [ ] Pricing flagship card shows “Most Popular”
+- [ ] Nav links `#proof`, `#estimator`, `#pricing` scroll to real sections
+- [ ] You know portfolio/pricing copy lives in `lib/`, not scattered in JSX
+
+---
+
+## Step 8 — (next) About page + contact form
+
+Second route, form fields, validation (no backend wire-up yet).
+
+**When ready, reply: `Step 8`**
 
 ---
 

@@ -8,6 +8,9 @@
 @import './motion.css';
 @import './sections.css';
 @import './services.css';
+@import './portfolio.css';
+@import './estimator.css';
+@import './pricing.css';
 
 /* Bridge CSS variables → Tailwind utilities (bg-bg, text-ink, text-cyan, …) */
 @theme {

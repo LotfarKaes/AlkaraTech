@@ -1,22 +1,81 @@
 import { useTheme } from '../app/ThemeProvider.jsx';
 
-/** Step 2 preview — moves into the Navbar in Step 3. */
-export function ThemeToggle({ className = '' }) {
+function SunIcon() {
+  return (
+    <svg
+      className="theme-icon theme-icon-sun"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg
+      className="theme-icon theme-icon-moon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+  );
+}
+
+/**
+ * @param {'icon' | 'labeled'} variant — compact icon in navbar, labeled row in mobile drawer
+ */
+export function ThemeToggle({ variant = 'icon', className = '' }) {
   const { theme, toggleTheme } = useTheme();
   const nextLabel = theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+  const labelText = theme === 'light' ? 'Dark mode' : 'Light mode';
+
+  if (variant === 'labeled') {
+    return (
+      <button
+        type="button"
+        className={`theme-toggle ${className}`}
+        onClick={toggleTheme}
+        aria-label={nextLabel}
+        title={theme === 'light' ? 'Dark mode' : 'Light mode'}
+      >
+        <SunIcon />
+        <MoonIcon />
+        <span className="theme-toggle-text">{labelText}</span>
+      </button>
+    );
+  }
 
   return (
     <button
       type="button"
-      className={`inline-flex items-center gap-2 rounded-full border border-[color:var(--line-2)] bg-[color:var(--surface-card)] px-4 py-2 text-sm font-medium text-ink-2 transition hover:border-cyan hover:text-ink ${className}`}
+      className={`theme-toggle ${className}`}
       onClick={toggleTheme}
       aria-label={nextLabel}
       title={theme === 'light' ? 'Dark mode' : 'Light mode'}
     >
-      <span aria-hidden className="text-base leading-none">
-        {theme === 'light' ? '🌙' : '☀️'}
-      </span>
-      <span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
+      <SunIcon />
+      <MoonIcon />
     </button>
   );
 }

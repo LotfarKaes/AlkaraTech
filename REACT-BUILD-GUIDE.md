@@ -15,7 +15,7 @@ This guide rebuilds the current **static** site (`index.html`, `about.html`, `cs
 |------|------|----------------|
 | **1** ✅ | Project scaffold + folder structure | Vite, React entry, routes, where files live |
 | **2** ✅ | Tailwind theme (dark/light) + fonts | Design tokens, `data-theme`, global CSS |
-| **3** | Layout: Navbar, Footer, mobile menu | `AppLayout`, React Router, composition |
+| **3** ✅ | Layout: Navbar, Footer, mobile menu | `AppLayout`, React Router, composition |
 | **4** | UI kit: Button, GlassCard, Pill, Modal | Reusable components + Tailwind patterns |
 | **5** | Home — Hero + background FX | Port hero, cursor glow, motion preferences |
 | **6** | Home — Services tabs + cards | State, tabs, feature folders |
@@ -177,14 +177,73 @@ npm run dev
 
 ---
 
-## Step 3 — (next) Layout: Navbar, Footer, mobile menu
+## Step 3 — Layout: Navbar, Footer, mobile menu (DONE)
 
-We add shared chrome in `AppLayout`, wire React Router links, and move `ThemeToggle` into the header.
+### What we did
 
-**When ready, reply: `Step 3`**
+1. **`AppLayout.jsx`** — wraps every route with `<SiteHeader />`, `<main><Outlet /></main>`, and `<Footer />`.
+2. **`components/layout/SiteHeader.jsx`** — desktop glass navbar + mobile drawer (burger menu).
+3. **`components/layout/Footer.jsx`** — four-column footer matching the static site copy.
+4. **`components/BrandLogo.jsx`** — shared logo + gradient mark (header + footer).
+5. **`styles/layout.css`** — navbar, drawer, buttons, footer (ported from `css/styles.css`).
+6. **`lib/navigation.js`** — one list for nav links (`/#services`, `/about`, etc.).
+7. **`hooks/useNavbarScroll.js`** — `scrolled` + hide-on-scroll-down (like `js/main.js`).
+8. **`hooks/useBodyScrollLock.js`** — locks body scroll when mobile menu is open.
+9. **`ThemeToggle`** — sun/moon icon in the bar; labeled variant inside the mobile drawer.
+
+### How routing + layout fit together
+
+```
+main.jsx
+  └─ ThemeProvider
+       └─ BrowserRouter
+            └─ Routes
+                 └─ AppLayout  ←── Step 3: chrome for ALL pages
+                      ├─ SiteHeader (fixed)
+                      ├─ Outlet → HomePage / AboutPage / …
+                      └─ Footer
+```
+
+- **`<Outlet />`** is where each **page** renders; the header/footer never unmount when you change routes.
+- Links use React Router **`<Link to="…">`**, not `<a href="about.html">`.
+
+### Active link logic
+
+`SiteHeader` checks `useLocation()`:
+- **About** is active when `pathname === '/about'`.
+- **Hash links** (e.g. Services) highlight when you are on `/` with matching `location.hash` (full scroll targets come in Step 5).
+
+### What is stubbed on purpose
+
+- **Book a Strategy Call** / **Launch Your MVP** buttons do nothing until **Step 9** (modals + booking drawer).
+
+### Try it
+
+```powershell
+npm run dev
+```
+
+- Resize below **1080px** → burger opens the drawer; backdrop or **Escape** closes it.
+- Scroll down on the home page → navbar tucks away; scroll up → it returns.
+- Visit **/about** → same header/footer, **About** link highlighted.
+
+### Checklist — confirm Step 3
+
+- [ ] Desktop nav links + theme toggle visible
+- [ ] Mobile drawer opens/closes and locks page scroll
+- [ ] Footer appears on `/` and `/about`
+- [ ] You know where to edit links (`lib/navigation.js`)
 
 ---
 
-## Steps 4–10 (preview only)
+## Step 4 — (next) UI kit: Button, GlassCard, Pill, Modal shells
+
+We extract reusable components from duplicated class names and prepare modal primitives for Step 9.
+
+**When ready, reply: `Step 4`**
+
+---
+
+## Steps 5–10 (preview only)
 
 Details will be filled in as we complete each step. See the roadmap table at the top.

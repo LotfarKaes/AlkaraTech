@@ -1,0 +1,78 @@
+/* Shared typography + layout helpers (matches css/styles.css class names) */
+
+.display-head {
+  font-family: var(--font-body);
+  font-weight: 800;
+  letter-spacing: -0.034em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.lead-sub {
+  color: var(--sub-lead);
+  font-size: clamp(1rem, 1.55vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.68;
+  letter-spacing: 0.01em;
+  max-width: 640px;
+}
+
+.hl-amber {
+  color: var(--hl-amber);
+}
+.hl-indigo {
+  color: var(--hl-indigo);
+}
+.hl-green {
+  color: var(--hl-green);
+}
+
+.gradtext {
+  background: linear-gradient(100deg, #00f5d4 5%, #10b981 35%, #b57bff 75%, #ff6b35 105%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradtext-cy {
+  background: var(--grad-cv);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradtext-vi {
+  background: var(--grad-pv);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cyan) 28%, transparent);
+  border-radius: 999px;
+  padding: 8px 18px;
+}
+
+.pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.wrap {
+  width: min(100% - 48px, var(--maxw));
+  margin-inline: auto;
+}

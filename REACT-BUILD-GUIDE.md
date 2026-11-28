@@ -14,7 +14,7 @@ This guide rebuilds the current **static** site (`index.html`, `about.html`, `cs
 | Step | Goal | You will learn |
 |------|------|----------------|
 | **1** ✅ | Project scaffold + folder structure | Vite, React entry, routes, where files live |
-| **2** | Tailwind theme (dark/light) + fonts | Design tokens, `data-theme`, global CSS |
+| **2** ✅ | Tailwind theme (dark/light) + fonts | Design tokens, `data-theme`, global CSS |
 | **3** | Layout: Navbar, Footer, mobile menu | `AppLayout`, React Router, composition |
 | **4** | UI kit: Button, GlassCard, Pill, Modal | Reusable components + Tailwind patterns |
 | **5** | Home — Hero + background FX | Port hero, cursor glow, motion preferences |
@@ -62,7 +62,9 @@ frontend/
     ├── hooks/              # Shared behaviour (Step 9+)
     ├── lib/                # Data + helpers, no JSX (Step 7+)
     └── styles/
-        └── globals.css     # Tailwind import + theme tokens (expanded Step 2)
+        ├── globals.css     # Tailwind + @theme bridge + base styles
+        ├── tokens.css      # Dark/light CSS variables (from css/styles.css)
+        └── typography.css  # .display-head, .pill, .hl-*, etc.
 ```
 
 **Rule of thumb**
@@ -88,7 +90,7 @@ npm run dev
 ```
 
 - Dev server: usually **http://localhost:5173**
-- You should see **“Step 1 of 10”** on the home page.
+- You should see the Step 2 theme demo on the home page (after Step 2).
 - Visit **/about** — short placeholder (real About content comes in Step 8).
 
 ### Production build (optional check)
@@ -112,14 +114,77 @@ npm run preview
 
 ---
 
-## Step 2 — (next) Tailwind theme + fonts
+## Step 2 — Tailwind theme + fonts (DONE)
 
-We will port colours from `css/styles.css` into Tailwind `@theme`, load Plus Jakarta / Space Grotesk, and match dark/light mode to the current site.
+### What we did
 
-**When ready, reply: `Step 2`**
+1. **`src/styles/tokens.css`** — copied the design-token variables from `css/styles.css` for dark and `html[data-theme="light"]`.
+2. **`src/styles/typography.css`** — reused class names from the static site (`.display-head`, `.lead-sub`, `.hl-*`, `.pill`, `.wrap`).
+3. **`src/styles/globals.css`** — imports Tailwind, tokens, typography; bridges tokens to utilities via `@theme` (e.g. `bg-bg`, `text-ink`, `text-cyan`).
+4. **Google Fonts** in `frontend/index.html` — Plus Jakarta Sans, Space Grotesk, JetBrains Mono (same stack as static site).
+5. **No flash on load** — tiny inline script reads `alkara-theme` before React paints (same pattern as root `index.html`).
+6. **`src/lib/theme.js`** — shared `THEME_KEY` + browser meta colours.
+7. **`ThemeProvider`** — updates `data-theme`, `localStorage`, and `<meta name="theme-color">`.
+8. **`ThemeToggle`** — temporary button on pages until the Navbar in Step 3.
+9. **Home demo** — swatches + headline accents so you can *see* tokens working.
+
+### Two ways to style in this project
+
+| Approach | When to use | Example |
+|----------|-------------|---------|
+| **CSS variables** | Gradients, glass, shadows, one-off surfaces | `style={{ background: 'var(--surface-card)' }}` |
+| **Tailwind utilities** | Layout, spacing, responsive grids | `className="bg-bg-2 text-ink-2 p-4"` |
+| **Legacy class names** | Headlines matching the static site | `className="display-head hl-indigo"` |
+
+Tailwind colours point at `var(--bg)` etc., so when you toggle theme, **utilities update automatically**.
+
+### How theme switching works
+
+```
+index.html script → reads localStorage → sets data-theme on <html>
+        ↓
+ThemeProvider → keeps React state + localStorage + meta theme-color in sync
+        ↓
+tokens.css → html[data-theme="light"] overrides --bg, --ink, --surface-card, …
+        ↓
+All components using var(--*) or Tailwind token classes re-render with new colours
+```
+
+### Files to read (in order)
+
+1. `frontend/src/styles/tokens.css` — the palette (start with `--bg`, `--ink`, `--cyan`)
+2. `frontend/src/styles/globals.css` — `@theme` bridge + body/scrollbar/selection
+3. `frontend/src/app/ThemeProvider.jsx` + `frontend/src/lib/theme.js`
+4. `frontend/src/components/ThemeToggle.jsx`
+5. `frontend/src/pages/HomePage.jsx` — puts it together
+
+### Try it
+
+```powershell
+cd "C:\Users\Ägaren\Desktop\my vision\FrontendLaxicon\AlkaraTech\frontend"
+npm run dev
+```
+
+- Toggle **Light mode / Dark mode** — background, cards, and accent text should change.
+- Open static `index.html` in another tab, toggle theme there — both apps share `alkara-theme` (they stay in sync on refresh).
+
+### Checklist — confirm Step 2
+
+- [ ] Fonts look like the main site (not system default)
+- [ ] Dark and light modes both look intentional (not just inverted gray)
+- [ ] `text-cyan`, `bg-bg-2`, `text-ink-3` utilities work in devtools
+- [ ] You can explain the difference between `tokens.css` and `@theme` in `globals.css`
 
 ---
 
-## Steps 3–10 (preview only)
+## Step 3 — (next) Layout: Navbar, Footer, mobile menu
+
+We add shared chrome in `AppLayout`, wire React Router links, and move `ThemeToggle` into the header.
+
+**When ready, reply: `Step 3`**
+
+---
+
+## Steps 4–10 (preview only)
 
 Details will be filled in as we complete each step. See the roadmap table at the top.

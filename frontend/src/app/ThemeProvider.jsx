@@ -1,19 +1,14 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { readStoredTheme, THEME_KEY, THEME_META_COLORS } from '../lib/theme.js';
 
-const THEME_KEY = 'alkara-theme';
 const ThemeContext = createContext({ theme: 'dark', toggleTheme: () => {} });
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState('dark');
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(THEME_KEY);
-      if (stored === 'light' || stored === 'dark') setTheme(stored);
-    } catch {
-      /* ignore */
-    }
-  }, []);
+  const [theme, setTheme] = useState(() =>
+    typeof document !== 'undefined'
+      ? document.documentElement.getAttribute('data-theme') || readStoredTheme()
+      : 'dark',
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -22,6 +17,8 @@ export function ThemeProvider({ children }) {
     } catch {
       /* ignore */
     }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEME_META_COLORS[theme]);
   }, [theme]);
 
   const value = useMemo(

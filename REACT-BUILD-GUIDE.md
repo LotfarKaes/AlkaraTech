@@ -22,7 +22,7 @@ This guide rebuilds the current **static** site (`index.html`, `about.html`, `cs
 | **7** ✅ | Home — Portfolio, Estimator, Pricing | Larger feature modules + shared data in `lib/` |
 | **8** ✅ | About page + contact form | Second route, form handling, validation |
 | **9** ✅ | Compare, FAQ, modals, booking drawer | Port `main.js` behaviour into hooks + context |
-| **10** | SEO, assets, build, deploy notes | `public/`, meta, production build, Vercel |
+| **10** ✅ | SEO, assets, build, deploy notes | `public/`, meta, production build, Vercel |
 
 After each step: run the app, click around, read the changed files, then say **“Step N”** in chat to continue.
 
@@ -531,14 +531,54 @@ npm run dev
 
 ---
 
-## Step 10 — (next) SEO, assets, build, deploy
+## Step 10 — SEO, assets, build, deploy (DONE)
 
-Meta tags, `public/` assets, production build notes.
+### What we did
 
-**When ready, reply: `Step 10`**
+1. **`public/assets/`** — brand `icon.svg` and `og-image.jpg` copied from the legacy site.
+2. **`public/site.webmanifest`**, **`robots.txt`**, **`sitemap.xml`** — PWA + crawler hints.
+3. **`index.html`** — default home meta (works before React hydrates).
+4. **`lib/seo.js`** + **`PageMeta`** — per-route title, description, canonical, Open Graph, Twitter.
+5. **`lib/structuredData.js`** + **`JsonLd`** — FAQ + organization JSON-LD on home.
+6. **`vercel.json`** + **`DEPLOY.md`** — SPA rewrites and go-live checklist.
+
+### Route SEO
+
+| Route | Source |
+|-------|--------|
+| `/` | `HomePage` + `PAGE_SEO.home` |
+| `/about` | `AboutPage` + `PAGE_SEO.about` |
+| `*` | `NotFoundPage` → `noindex` |
+
+Edit copy in **`lib/seo.js`**. Change **`SITE_ORIGIN`** before production.
+
+### Production build
+
+```powershell
+cd frontend
+npm run build
+npm run preview
+```
+
+Inspect `dist/` — you should see `assets/images/og-image.jpg`, `assets/icons/icon.svg`, and hashed JS/CSS.
+
+### Deploy (Vercel)
+
+- Project root: **`frontend/`**
+- Build: `npm run build` → output **`dist`**
+- See **`frontend/DEPLOY.md`** for redirects, placeholders, and form wiring.
+
+### Checklist — confirm Step 10
+
+- [ ] View page source on `/` — title + description present in `index.html`
+- [ ] Navigate to `/about` — `document.title` updates in DevTools
+- [ ] `dist/assets/images/og-image.jpg` exists after build
+- [ ] You know where to set live domain (`lib/seo.js`) and deploy steps (`DEPLOY.md`)
 
 ---
 
-## Step 10 (preview only)
+## Migration complete
 
-Details will be filled in as we complete each step. See the roadmap table at the top.
+You now have a full React + Tailwind port in **`frontend/`**, while the original static site remains at the repo root for reference.
+
+**Suggested next steps (outside this guide):** connect forms, replace `[PRICE]` / contact placeholders, point DNS to Vercel, add `about.html` → `/about` redirects, then retire the static `index.html` when ready.

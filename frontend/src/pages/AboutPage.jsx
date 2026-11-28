@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { PageMeta } from '../components/seo/PageMeta.jsx';
+import { PAGE_SEO } from '../lib/seo.js';
 import {
   AboutHero,
   ContactSection,
@@ -18,6 +20,7 @@ export function AboutPage() {
 
   return (
     <>
+      <PageMeta config={PAGE_SEO.about} />
       <AboutHero />
       <TeamSection />
       <MissionSection />

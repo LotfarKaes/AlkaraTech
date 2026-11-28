@@ -96,6 +96,7 @@ export function Footer() {
           </span>
           <div className="fb-links">
             <Link to="/">Back to top</Link>
+            <Link to="/about#contact">Contact</Link>
             <button
               type="button"
               className="fb-cta"

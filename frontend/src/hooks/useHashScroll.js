@@ -6,7 +6,7 @@ export function useHashScroll() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (pathname !== '/' || !hash) return;
+    if (!hash) return;
     const id = hash.replace('#', '');
     const el = document.getElementById(id);
     if (!el) return;

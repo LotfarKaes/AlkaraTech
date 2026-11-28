@@ -20,7 +20,7 @@ This guide rebuilds the current **static** site (`index.html`, `about.html`, `cs
 | **5** ✅ | Home — Hero + background FX | Port hero, cursor glow, motion preferences |
 | **6** ✅ | Home — Services tabs + cards | State, tabs, feature folders |
 | **7** ✅ | Home — Portfolio, Estimator, Pricing | Larger feature modules + shared data in `lib/` |
-| **8** | About page + contact form | Second route, form handling, validation |
+| **8** ✅ | About page + contact form | Second route, form handling, validation |
 | **9** | Compare, FAQ, modals, booking drawer | Port `main.js` behaviour into hooks + context |
 | **10** | SEO, assets, build, deploy notes | `public/`, meta, production build, Vercel |
 
@@ -447,14 +447,56 @@ npm run dev
 
 ---
 
-## Step 8 — (next) About page + contact form
+## Step 8 — About page + contact form (DONE)
 
-Second route, form fields, validation (no backend wire-up yet).
+### What we did
 
-**When ready, reply: `Step 8`**
+1. **`lib/aboutData.js`** — hero KPIs, founder profile, team, mission, principles, vision copy.
+2. **`lib/siteContact.js`** — `[EMAIL]`, LinkedIn, portfolio URL placeholders.
+3. **`lib/contactForm.js`** — `validateContactForm()`, shared `isValidEmail` from estimator.
+4. **`features/about/`** — `AboutHero`, `TeamSection`, `MissionSection`, `ContactSection`, `ContactForm`, `TiltCard`.
+5. **`styles/about.css`** — about layout, team/mission grids, contact slab, `.m-form` fields.
+6. **`AboutPage`** — composes all sections + `useScrollReveal`.
+7. **`useHashScroll`** — works on `/about#contact` (and any route hash).
+8. **Footer** — `Contact` link → `/about#contact`.
+
+### Form pattern (controlled React state)
+
+```jsx
+const [values, setValues] = useState(CONTACT_EMPTY);
+const errors = validateContactForm(values);
+// submit → banner message (no API until you wire one)
+```
+
+Validation matches `js/main.js`: name, email, description required; email format check.
+
+### Try it
+
+```powershell
+cd frontend
+npm run dev
+```
+
+Open **http://localhost:5173/about** → scroll to contact, or use **Contact Us** in the hero.
+
+### Checklist — confirm Step 8
+
+- [ ] `/about` shows hero, team, mission blocks, and contact form
+- [ ] Submit empty form shows the same guidance as the static site
+- [ ] Valid submit clears fields and shows success banner (no network call yet)
+- [ ] `/#services` from About still jumps home to Services
+- [ ] Copy edits belong in `lib/aboutData.js`
 
 ---
 
-## Steps 8–10 (preview only)
+## Step 9 — (next) Compare, FAQ, modals, booking, toast
+
+Port remaining home sections and `main.js` interactions into React hooks/context.
+
+**When ready, reply: `Step 9`**
+
+---
+
+## Steps 9–10 (preview only)
 
 Details will be filled in as we complete each step. See the roadmap table at the top.

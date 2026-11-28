@@ -1,0 +1,231 @@
+/* Drawer, toast, scope success — extends ui.css modal */
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  pointer-events: none;
+}
+.drawer .drawer-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.4s;
+  border: none;
+  padding: 0;
+  cursor: default;
+}
+.drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(100%, 470px);
+  background: var(--panel-2);
+  border-left: 1px solid var(--line-2);
+  box-shadow: var(--drawer-panel-shadow);
+  transform: translateX(105%);
+  transition: transform 0.55s var(--ease);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.drawer.open {
+  pointer-events: auto;
+}
+.drawer.open .drawer-bg {
+  opacity: 1;
+}
+.drawer.open .drawer-panel {
+  transform: none;
+}
+.drawer-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 26px;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+}
+.drawer-head h3 {
+  font-family: var(--font-disp);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.drawer-body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.booking-summary {
+  border: 1px solid rgba(0, 245, 212, 0.3);
+  border-radius: 16px;
+  padding: 18px;
+  background: linear-gradient(150deg, rgba(0, 245, 212, 0.07), rgba(123, 44, 191, 0.06));
+}
+.booking-summary .bs-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 0.85rem;
+}
+.booking-summary .bs-row span {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+.booking-summary .bs-row b {
+  font-weight: 600;
+}
+.booking-summary .bs-total {
+  border-top: 1px dashed var(--line-2);
+  margin-top: 8px;
+  padding-top: 12px;
+}
+.booking-summary .bs-total b {
+  font-family: var(--font-disp);
+  font-size: 1.3rem;
+  color: var(--cyan);
+}
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.slot {
+  padding: 11px 8px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+  text-align: center;
+  transition: all 0.25s;
+}
+.slot:hover {
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+.slot.sel {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(0, 245, 212, 0.08);
+  box-shadow: 0 0 14px rgba(0, 245, 212, 0.18);
+}
+.slot.full {
+  opacity: 0.32;
+  pointer-events: none;
+  text-decoration: line-through;
+}
+.pay-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  font-family: var(--font-disp);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  background: linear-gradient(120deg, #635bff, #7b2cbf);
+  box-shadow: 0 8px 30px rgba(99, 91, 255, 0.35);
+  transition: all 0.35s var(--ease);
+}
+.pay-btn:hover {
+  box-shadow: 0 10px 42px rgba(99, 91, 255, 0.55);
+  transform: translateY(-2px);
+}
+.pay-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.drawer .m-done {
+  padding: 40px 10px;
+}
+
+.m-form .m-note {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.m-form .m-note svg {
+  width: 13px;
+  height: 13px;
+  color: var(--emerald);
+  flex: none;
+}
+.m-done {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 26px 10px;
+}
+.m-done.show {
+  display: flex;
+  animation: panel-in 0.5s var(--ease);
+}
+.m-done .done-ico {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: var(--emerald);
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.25);
+}
+.m-done .done-ico svg {
+  width: 34px;
+  height: 34px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 140%);
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  max-width: min(92vw, 460px);
+  background: var(--panel-2);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-size: 0.86rem;
+  color: var(--ink);
+  box-shadow: var(--toast-shadow);
+  transition: transform 0.55s var(--ease);
+}
+.toast.show {
+  transform: translate(-50%, 0);
+}
+.toast svg {
+  width: 17px;
+  height: 17px;
+  color: var(--emerald);
+  flex: none;
+}

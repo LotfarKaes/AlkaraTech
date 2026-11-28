@@ -1,0 +1,60 @@
+/** Comparison table rows (index.html § compare). */
+
+export const COMPARE_ROWS = [
+  {
+    id: 'cost',
+    label: 'Typical MVP cost',
+    sub: 'fixed, in writing',
+    agency: 'Often designed for larger budgets and teams',
+    contractor: 'Pricing and scope vary by provider',
+    us: 'Scope and price agreed in writing',
+  },
+  {
+    id: 'time',
+    label: 'Time to launch',
+    sub: 'idea → production',
+    agency: 'Depends on team size and process',
+    contractor: 'Depends on availability and scope',
+    us: 'Focused MVPs may launch in 14 days',
+  },
+  {
+    id: 'code',
+    label: 'Who writes your code',
+    sub: 'actual hands on keys',
+    agency: 'Work may pass through several team members',
+    contractor: 'You work directly with the contractor',
+    us: 'Direct contact with the person doing the work',
+  },
+  {
+    id: 'arch',
+    label: 'Architecture quality',
+    sub: 'can it scale past MVP?',
+    agency: 'Can be thorough but may add process overhead',
+    contractor: 'Quality depends on experience and review',
+    us: 'Clean typed TypeScript / C# / PHP, tested & documented',
+  },
+  {
+    id: 'seo',
+    label: 'SEO & growth built-in',
+    sub: 'shipped with the code',
+    agency: 'Usually available as a separate service',
+    contractor: "Depends on the contractor's skills",
+    us: 'Performance and technical SEO considered early',
+  },
+  {
+    id: 'risk',
+    label: 'Availability & risk',
+    sub: "who's accountable?",
+    agency: 'A project manager may be your main contact',
+    contractor: 'Communication terms vary by agreement',
+    us: 'Direct communication and written deliverables',
+  },
+  {
+    id: 'ip',
+    label: 'IP ownership',
+    sub: 'day one',
+    agency: 'Ownership depends on the contract',
+    contractor: 'Ownership depends on the contract',
+    us: '100% yours — repo, cloud, domain, all of it',
+  },
+];

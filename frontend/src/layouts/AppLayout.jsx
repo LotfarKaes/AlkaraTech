@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import { UiActionsProvider } from '../app/UiActionsProvider.jsx';
 import { BackgroundFx } from '../components/layout/BackgroundFx.jsx';
 import { Footer } from '../components/layout/Footer.jsx';
 import { SiteHeader } from '../components/layout/SiteHeader.jsx';
@@ -6,6 +7,7 @@ import { SiteHeader } from '../components/layout/SiteHeader.jsx';
 /** Shared page chrome: fixed navbar, mobile drawer, footer around every route. */
 export function AppLayout() {
   return (
+    <UiActionsProvider>
     <div className="min-h-screen">
       <a className="skip" href="#main">
         Skip to main content
@@ -18,5 +20,6 @@ export function AppLayout() {
       </main>
       <Footer />
     </div>
+    </UiActionsProvider>
   );
 }

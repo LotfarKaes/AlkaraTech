@@ -1,15 +1,15 @@
 import { useEffect } from 'react';
-import { HeroSection } from '../features/hero/HeroSection.jsx';
-import { ServicesSection } from '../features/services';
-import { PortfolioSection } from '../features/portfolio';
+import { CompareSection } from '../features/compare/CompareSection.jsx';
 import { EstimatorSection } from '../features/estimator';
+import { FaqSection } from '../features/faq/FaqSection.jsx';
+import { FinalCtaSection } from '../features/home/FinalCtaSection.jsx';
+import { HeroSection } from '../features/hero/HeroSection.jsx';
+import { PortfolioSection } from '../features/portfolio';
 import { PricingSection } from '../features/pricing';
-import { SectionAnchors } from '../features/home/SectionAnchors.jsx';
-import { UiKitShowcase } from '../features/home/UiKitShowcase.jsx';
+import { ServicesSection } from '../features/services';
 import { useHashScroll } from '../hooks/useHashScroll.js';
 import { useScrollReveal } from '../hooks/useScrollReveal.js';
 
-/** Home — hero (Step 5); more sections in Steps 6–7. */
 export function HomePage() {
   useScrollReveal();
   useHashScroll();
@@ -25,8 +25,9 @@ export function HomePage() {
       <PortfolioSection />
       <EstimatorSection />
       <PricingSection />
-      <SectionAnchors />
-      <UiKitShowcase />
+      <CompareSection />
+      <FaqSection />
+      <FinalCtaSection />
     </>
   );
 }

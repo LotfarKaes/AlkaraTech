@@ -12,6 +12,8 @@
 @import './estimator.css';
 @import './pricing.css';
 @import './about.css';
+@import './compare-faq-cta.css';
+@import './overlays.css';
 
 /* Bridge CSS variables → Tailwind utilities (bg-bg, text-ink, text-cyan, …) */
 @theme {

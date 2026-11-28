@@ -246,7 +246,7 @@ export const SERVICE_TABS = [
           { label: 'Recorded', variant: 'emerald' },
         ],
         price: { kind: 'flat', value: PRICE, suffix: 'one-time' },
-        cta: { label: 'Book a Strategy Call', variant: 'primary' },
+        cta: { label: 'Book a Strategy Call', variant: 'primary', open: 'booking' },
       },
       {
         id: 'cto',
@@ -290,7 +290,12 @@ export const SERVICE_TABS = [
           { label: 'Setup guide' },
         ],
         price: { kind: 'flat', value: PRICE, suffix: 'one-time' },
-        cta: { label: 'Ask About the Kit', variant: 'primary' },
+        cta: {
+          label: 'Ask About the Kit',
+          variant: 'primary',
+          open: 'toast',
+          toastMessage: 'The purchase link will be available after checkout is connected.',
+        },
       },
     ],
   },

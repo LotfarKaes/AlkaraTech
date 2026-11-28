@@ -1,4 +1,4 @@
-import { Button } from '../../components/ui';
+import { ActionButton } from '../../components/ui';
 import { cn } from '../../lib/cn.js';
 import { IconFeatureCheck } from '../services/ServiceIcons.jsx';
 
@@ -32,15 +32,16 @@ export function PriceCard({ plan, style }) {
           </li>
         ))}
       </ul>
-      <Button
+      <ActionButton
         variant={cta.variant}
         block={cta.block}
         shine={cta.shine}
-        type="button"
         className={cta.shine ? 'magnetic' : undefined}
+        open={cta.open ?? 'scope'}
+        toastMessage={cta.toastMessage}
       >
         {cta.label}
-      </Button>
+      </ActionButton>
     </article>
   );
 }

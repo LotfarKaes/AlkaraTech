@@ -2,17 +2,18 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { BrandLogo } from '../BrandLogo.jsx';
 import { ThemeToggle } from '../ThemeToggle.jsx';
-import { Button } from '../ui/Button.jsx';
+import { ActionButton, Button } from '../ui';
+import { useActiveNavSection } from '../../hooks/useActiveNavSection.js';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock.js';
 import { useNavbarScroll } from '../../hooks/useNavbarScroll.js';
 import { PRIMARY_NAV } from '../../lib/navigation.js';
 import { IconArrowRight, IconWarn } from '../../lib/icons.jsx';
 
-function NavItem({ item }) {
+function NavItem({ item, activeHash }) {
   const location = useLocation();
   const isActive = item.path
     ? location.pathname === item.path
-    : location.pathname === '/' && location.hash === item.hash;
+    : location.pathname === '/' && item.hash === activeHash;
 
   return (
     <Link to={item.to} className={isActive ? 'active' : undefined}>
@@ -21,13 +22,9 @@ function NavItem({ item }) {
   );
 }
 
-/** Placeholder until Step 9 wires booking / scope modals. */
-function placeholderCta() {
-  /* intentional no-op */
-}
-
 export function SiteHeader() {
   const { scrolled, hidden } = useNavbarScroll();
+  const activeHash = useActiveNavSection();
   const [mobileOpen, setMobileOpen] = useState(false);
   useBodyScrollLock(mobileOpen);
 
@@ -60,19 +57,19 @@ export function SiteHeader() {
 
           <div className="nav-links" id="navLinks">
             {PRIMARY_NAV.map((item) => (
-              <NavItem key={item.label} item={item} />
+              <NavItem key={item.label} item={item} activeHash={activeHash} />
             ))}
           </div>
 
           <ThemeToggle />
 
           <div className="nav-ctas">
-            <Button variant="outline" size="sm" iconLeft={<IconWarn />} onClick={placeholderCta}>
+            <ActionButton variant="outline" size="sm" iconLeft={<IconWarn />} open="booking">
               Book a Strategy Call
-            </Button>
-            <Button variant="primary" size="sm" iconRight={<IconArrowRight />} onClick={placeholderCta}>
+            </ActionButton>
+            <ActionButton variant="primary" size="sm" iconRight={<IconArrowRight />} open="scope">
               Launch Your MVP
-            </Button>
+            </ActionButton>
           </div>
 
           <button
@@ -114,12 +111,12 @@ export function SiteHeader() {
           ))}
 
           <div className="mnav-ctas">
-            <Button variant="outline" block onClick={placeholderCta}>
+            <ActionButton variant="outline" block open="booking">
               Book a Strategy Call
-            </Button>
-            <Button variant="primary" block iconRight={<IconArrowRight />} onClick={placeholderCta}>
+            </ActionButton>
+            <ActionButton variant="primary" block iconRight={<IconArrowRight />} open="scope">
               Launch Your MVP
-            </Button>
+            </ActionButton>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Button, Pill } from '../../components/ui';
+import { ActionButton, Pill } from '../../components/ui';
 import { IconArrowRight } from '../../lib/icons.jsx';
 import { useMagnetic } from '../../hooks/useMagnetic.js';
 import { HeroDashboard } from './HeroDashboard.jsx';
@@ -58,13 +58,13 @@ export function HeroSection() {
             and create practical AI automations.
           </p>
           <div className="hero-ctas reveal" style={{ '--d': '.45s' }}>
-            <Button ref={primaryRef} className="magnetic" variant="primary" size="lg" shine>
+            <ActionButton ref={primaryRef} className="magnetic" variant="primary" size="lg" shine open="scope">
               Plan Your Project
               <IconArrowRight />
-            </Button>
-            <Button ref={outlineRef} className="magnetic" variant="outline" size="lg" iconLeft={<IconCalendar />}>
+            </ActionButton>
+            <ActionButton ref={outlineRef} className="magnetic" variant="outline" size="lg" open="booking" iconLeft={<IconCalendar />}>
               Book a 1-Hour Strategy Call
-            </Button>
+            </ActionButton>
           </div>
           <div className="hero-trust reveal" style={{ '--d': '.55s' }}>
             {TRUST_ITEMS.map((label) => (

@@ -1,4 +1,4 @@
-import { Button } from '../../components/ui';
+import { ActionButton } from '../../components/ui';
 import { cn } from '../../lib/cn.js';
 import { CARD_ICONS, IconFeatureCheck, TabIconLaunch } from './ServiceIcons.jsx';
 
@@ -67,9 +67,14 @@ export function ServiceCard({ card }) {
         <span className="svc-price">
           <ServicePrice price={card.price} />
         </span>
-        <Button variant={card.cta.variant} size="sm">
+        <ActionButton
+          variant={card.cta.variant}
+          size="sm"
+          open={card.cta.open ?? 'scope'}
+          toastMessage={card.cta.toastMessage}
+        >
           {card.cta.label}
-        </Button>
+        </ActionButton>
       </div>
     </article>
   );

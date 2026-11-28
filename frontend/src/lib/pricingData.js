@@ -16,7 +16,13 @@ export const PRICING_PLANS = [
       'Deploy templates + setup video',
     ],
     glow: 'e',
-    cta: { label: 'Ask About the Kit', variant: 'ghost', block: true },
+    cta: {
+      label: 'Ask About the Kit',
+      variant: 'ghost',
+      block: true,
+      open: 'toast',
+      toastMessage: 'The purchase link will be available after checkout is connected.',
+    },
   },
   {
     id: 'call',
@@ -34,7 +40,7 @@ export const PRICING_PLANS = [
     ],
     glow: 'c',
     revealDelay: '.08s',
-    cta: { label: 'Book Strategy Call', variant: 'outline', block: true },
+    cta: { label: 'Book Strategy Call', variant: 'outline', block: true, open: 'booking' },
   },
   {
     id: 'mvp',
@@ -54,7 +60,7 @@ export const PRICING_PLANS = [
     flagship: true,
     mostPopular: true,
     revealDelay: '.16s',
-    cta: { label: 'Launch Your MVP', variant: 'primary', block: true, shine: true },
+    cta: { label: 'Launch Your MVP', variant: 'primary', block: true, shine: true, open: 'scope' },
   },
   {
     id: 'growth',
@@ -72,6 +78,6 @@ export const PRICING_PLANS = [
     ],
     glow: 'v',
     revealDelay: '.24s',
-    cta: { label: 'Start Partnership', variant: 'violet', block: true },
+    cta: { label: 'Start Partnership', variant: 'violet', block: true, open: 'scope' },
   },
 ];

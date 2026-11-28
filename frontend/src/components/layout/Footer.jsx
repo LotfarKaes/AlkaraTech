@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useUiActions } from '../../app/UiActionsProvider.jsx';
 import { BrandLogo } from '../BrandLogo.jsx';
 import { FOOTER_SERVICES, FOOTER_STUDIO, STACK_BADGES } from '../../lib/navigation.js';
 import { IconChevronRight } from '../../lib/icons.jsx';
@@ -11,6 +12,8 @@ const badgeClass = {
 };
 
 export function Footer() {
+  const { openBooking } = useUiActions();
+
   return (
     <footer className="footer">
       <div className="wrap">
@@ -97,11 +100,7 @@ export function Footer() {
           <div className="fb-links">
             <Link to="/">Back to top</Link>
             <Link to="/about#contact">Contact</Link>
-            <button
-              type="button"
-              className="fb-cta"
-              onClick={() => {}}
-            >
+            <button type="button" className="fb-cta" onClick={openBooking}>
               Book a call
             </button>
             <a href="mailto:[EMAIL]">[EMAIL]</a>

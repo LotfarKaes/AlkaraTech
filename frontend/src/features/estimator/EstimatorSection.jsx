@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
+import { useUiActions } from '../../app/UiActionsProvider.jsx';
 import { Button, Pill } from '../../components/ui';
 import { computeEstimate, ESTIMATOR_FEATURES, isValidEmail } from '../../lib/estimator.js';
 import { useScrollReveal } from '../../hooks/useScrollReveal.js';
@@ -22,6 +23,7 @@ export function EstimatorSection() {
   const [email, setEmail] = useState('');
   const [showOk, setShowOk] = useState(false);
   const emailRef = useRef(null);
+  const { showToast } = useUiActions();
   useScrollReveal();
 
   const estimate = useMemo(() => computeEstimate(selected), [selected]);
@@ -38,12 +40,14 @@ export function EstimatorSection() {
 
   const onSubmit = useCallback(() => {
     if (!isValidEmail(email)) {
+      showToast('Enter a valid email to request a project review.');
       emailRef.current?.focus();
       return;
     }
     setShowOk(true);
     setEmail('');
-  }, [email]);
+    showToast('Project review request is ready. Connect the form before launch to receive it.');
+  }, [email, showToast]);
 
   return (
     <section className="section-pad" id="estimator" aria-labelledby="estimator-title">

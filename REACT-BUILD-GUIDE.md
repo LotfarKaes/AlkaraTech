@@ -21,7 +21,7 @@ This guide rebuilds the current **static** site (`index.html`, `about.html`, `cs
 | **6** ✅ | Home — Services tabs + cards | State, tabs, feature folders |
 | **7** ✅ | Home — Portfolio, Estimator, Pricing | Larger feature modules + shared data in `lib/` |
 | **8** ✅ | About page + contact form | Second route, form handling, validation |
-| **9** | Compare, FAQ, modals, booking drawer | Port `main.js` behaviour into hooks + context |
+| **9** ✅ | Compare, FAQ, modals, booking drawer | Port `main.js` behaviour into hooks + context |
 | **10** | SEO, assets, build, deploy notes | `public/`, meta, production build, Vercel |
 
 After each step: run the app, click around, read the changed files, then say **“Step N”** in chat to continue.
@@ -489,14 +489,56 @@ Open **http://localhost:5173/about** → scroll to contact, or use **Contact Us*
 
 ---
 
-## Step 9 — (next) Compare, FAQ, modals, booking, toast
+## Step 9 — Compare, FAQ, modals, booking, toast (DONE)
 
-Port remaining home sections and `main.js` interactions into React hooks/context.
+### What we did
 
-**When ready, reply: `Step 9`**
+1. **`UiActionsProvider`** — global `showToast`, `openScope`, `openBooking` (replaces `data-open` / `toast()` in `main.js`).
+2. **`ScopeModal`** + **`BookingDrawer`** — port scope form and strategy-call drawer with the same validation messages.
+3. **`Toast`** — bottom status banner (3.4s auto-hide).
+4. **`ActionButton`** — `open="scope" | "booking" | "toast"` on hero, nav, services, pricing, compare, footer.
+5. **`CompareSection`**, **`FaqSection`** (accordion), **`FinalCtaSection`** — home page complete through FAQ + CTA band.
+6. **`useActiveNavSection`** — scroll-spy highlights nav links on `/`.
+7. **Removed** placeholder `SectionAnchors` + dev `UiKitShowcase` from `HomePage`.
+
+### Context pattern
+
+```jsx
+const { openScope, openBooking, showToast } = useUiActions();
+```
+
+Any button can open layers without prop-drilling through the tree — provider lives in `AppLayout`.
+
+### Try it
+
+```powershell
+cd frontend
+npm run dev
+```
+
+- **Launch Your MVP** → scope modal → submit empty → toast errors; valid → success panel.
+- **Book a Strategy Call** → drawer → pick slot + email.
+- **Ask About the Kit** → toast only.
+- FAQ accordion — one panel open at a time.
+
+### Checklist — confirm Step 9
+
+- [ ] Compare table scrolls horizontally on small screens
+- [ ] FAQ toggles with plus icon rotation
+- [ ] Toast appears for estimator email validation
+- [ ] Nav link highlights while scrolling home sections
+- [ ] You know overlay state is centralized in `UiActionsProvider`
 
 ---
 
-## Steps 9–10 (preview only)
+## Step 10 — (next) SEO, assets, build, deploy
+
+Meta tags, `public/` assets, production build notes.
+
+**When ready, reply: `Step 10`**
+
+---
+
+## Step 10 (preview only)
 
 Details will be filled in as we complete each step. See the roadmap table at the top.

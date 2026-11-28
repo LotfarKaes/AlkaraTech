@@ -16,7 +16,7 @@ This guide rebuilds the current **static** site (`index.html`, `about.html`, `cs
 | **1** ✅ | Project scaffold + folder structure | Vite, React entry, routes, where files live |
 | **2** ✅ | Tailwind theme (dark/light) + fonts | Design tokens, `data-theme`, global CSS |
 | **3** ✅ | Layout: Navbar, Footer, mobile menu | `AppLayout`, React Router, composition |
-| **4** | UI kit: Button, GlassCard, Pill, Modal | Reusable components + Tailwind patterns |
+| **4** ✅ | UI kit: Button, GlassCard, Pill, Modal | Reusable components + Tailwind patterns |
 | **5** | Home — Hero + background FX | Port hero, cursor glow, motion preferences |
 | **6** | Home — Services tabs + cards | State, tabs, feature folders |
 | **7** | Home — Portfolio, Estimator, Pricing | Larger feature modules + shared data in `lib/` |
@@ -236,14 +236,72 @@ npm run dev
 
 ---
 
-## Step 4 — (next) UI kit: Button, GlassCard, Pill, Modal shells
+## Step 4 — UI kit: Button, GlassCard, Pill, Modal (DONE)
 
-We extract reusable components from duplicated class names and prepare modal primitives for Step 9.
+### What we did
 
-**When ready, reply: `Step 4`**
+1. **`src/components/ui/`** — small, focused components:
+   - `Button.jsx` — `variant` (primary / outline / ghost / violet), `size`, `shine`, icons
+   - `Pill.jsx` — eyebrow badges + colour variants
+   - `GlassCard.jsx` — glass surface, optional `hoverLift` and `glow` border
+   - `Modal.jsx` — portal, backdrop, Escape, scroll lock (form content in Step 9)
+   - `index.js` — barrel export: `import { Button, Modal } from '../components/ui'`
+2. **`src/styles/ui.css`** — glass, pill variants, modal, extra button classes (`btn-ghost`, shine animation).
+3. **`src/lib/cn.js`** — join class names without extra dependencies.
+4. **`src/lib/icons.jsx`** — shared SVG icons (nav, footer, modal close).
+5. **Refactored** `SiteHeader` and `Footer` to use `Button` + shared icons.
+6. **HomePage** — live gallery: pills, buttons, glass cards, **Open modal demo**.
+
+### Component API cheat sheet
+
+| Component | Key props | Maps to CSS |
+|-----------|-----------|-------------|
+| `<Button>` | `variant`, `size`, `shine`, `iconLeft`, `iconRight`, `block` | `.btn`, `.btn-primary`, … |
+| `<Pill>` | `variant`, `dot` | `.pill`, `.pill.violet`, … |
+| `<GlassCard>` | `hoverLift`, `glow="c\|v\|e\|o"` | `.glass`, `.card-glow-c`, … |
+| `<Modal>` | `open`, `onClose`, `title`, `subtitle` | `.modal`, `.modal-card` |
+
+### Why a barrel file?
+
+```jsx
+// ✅ one import line in pages
+import { Button, Pill, Modal } from '../components/ui';
+
+// ❌ avoid deep paths everywhere (harder to refactor)
+import { Button } from '../components/ui/Button.jsx';
+```
+
+### Modal behaviour (preview of Step 9)
+
+- Renders with **`createPortal(..., document.body)`** so z-index stacks above the navbar.
+- **`useBodyScrollLock(open)`** — same `modal-open` body class as the static site.
+- Close: **X button**, **backdrop click**, or **Escape**.
+
+### Try it
+
+```powershell
+npm run dev
+```
+
+Open `/` → scroll to **Open modal demo** → try pill/button rows and glass cards (hover the first card).
+
+### Checklist — confirm Step 4
+
+- [ ] All four component files + `index.js` exist under `ui/`
+- [ ] Header CTAs still look correct (now use `<Button>`)
+- [ ] Modal demo opens/closes cleanly
+- [ ] You can add a new button variant by extending `VARIANTS` in `Button.jsx`
 
 ---
 
-## Steps 5–10 (preview only)
+## Step 5 — (next) Home — Hero + background FX
+
+Port the hero section, dashboard visual, mesh/orbs, and cursor spotlight into `features/hero/`.
+
+**When ready, reply: `Step 5`**
+
+---
+
+## Steps 6–10 (preview only)
 
 Details will be filled in as we complete each step. See the roadmap table at the top.

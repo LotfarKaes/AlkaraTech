@@ -2,9 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { BrandLogo } from '../BrandLogo.jsx';
 import { ThemeToggle } from '../ThemeToggle.jsx';
+import { Button } from '../ui/Button.jsx';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock.js';
 import { useNavbarScroll } from '../../hooks/useNavbarScroll.js';
 import { PRIMARY_NAV } from '../../lib/navigation.js';
+import { IconArrowRight, IconWarn } from '../../lib/icons.jsx';
 
 function NavItem({ item }) {
   const location = useLocation();
@@ -16,25 +18,6 @@ function NavItem({ item }) {
     <Link to={item.to} className={isActive ? 'active' : undefined}>
       {item.label}
     </Link>
-  );
-}
-
-function WarnIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
-      <path d="M12 9v4" />
-      <path d="M12 17h.01" />
-    </svg>
-  );
-}
-
-function ArrowRight() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M5 12h14" />
-      <path d="m12 5 7 7-7 7" />
-    </svg>
   );
 }
 
@@ -84,14 +67,12 @@ export function SiteHeader() {
           <ThemeToggle />
 
           <div className="nav-ctas">
-            <button type="button" className="btn btn-outline btn-sm magnetic" onClick={placeholderCta}>
-              <WarnIcon />
+            <Button variant="outline" size="sm" iconLeft={<IconWarn />} onClick={placeholderCta}>
               Book a Strategy Call
-            </button>
-            <button type="button" className="btn btn-primary btn-sm magnetic" onClick={placeholderCta}>
+            </Button>
+            <Button variant="primary" size="sm" iconRight={<IconArrowRight />} onClick={placeholderCta}>
               Launch Your MVP
-              <ArrowRight />
-            </button>
+            </Button>
           </div>
 
           <button
@@ -110,7 +91,14 @@ export function SiteHeader() {
         </nav>
       </header>
 
-      <div className={`mnav${mobileOpen ? ' open' : ''}`} id="mnav" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden={!mobileOpen}>
+      <div
+        className={`mnav${mobileOpen ? ' open' : ''}`}
+        id="mnav"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        aria-hidden={!mobileOpen}
+      >
         <button type="button" className="mnav-bg" aria-label="Close menu" onClick={closeMobile} tabIndex={mobileOpen ? 0 : -1} />
         <div className="mnav-panel">
           <div className="mnav-theme">
@@ -126,13 +114,12 @@ export function SiteHeader() {
           ))}
 
           <div className="mnav-ctas">
-            <button type="button" className="btn btn-outline" onClick={placeholderCta}>
+            <Button variant="outline" block onClick={placeholderCta}>
               Book a Strategy Call
-            </button>
-            <button type="button" className="btn btn-primary" onClick={placeholderCta}>
+            </Button>
+            <Button variant="primary" block iconRight={<IconArrowRight />} onClick={placeholderCta}>
               Launch Your MVP
-              <ArrowRight />
-            </button>
+            </Button>
           </div>
         </div>
       </div>

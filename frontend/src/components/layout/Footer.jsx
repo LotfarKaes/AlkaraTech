@@ -1,14 +1,7 @@
 import { Link } from 'react-router-dom';
 import { BrandLogo } from '../BrandLogo.jsx';
 import { FOOTER_SERVICES, FOOTER_STUDIO, STACK_BADGES } from '../../lib/navigation.js';
-
-function ChevronRight() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="m9 18 6-6-6-6" />
-    </svg>
-  );
-}
+import { IconChevronRight } from '../../lib/icons.jsx';
 
 const badgeClass = {
   cyan: 'badge b-cyan',
@@ -58,7 +51,7 @@ export function Footer() {
             <div className="f-links">
               {FOOTER_SERVICES.map((item) => (
                 <Link key={item.label} to={item.to}>
-                  <ChevronRight />
+                  <IconChevronRight />
                   {item.label}
                 </Link>
               ))}
@@ -70,7 +63,7 @@ export function Footer() {
             <div className="f-links">
               {FOOTER_STUDIO.map((item) => (
                 <Link key={item.label} to={item.to}>
-                  <ChevronRight />
+                  <IconChevronRight />
                   {item.label}
                 </Link>
               ))}

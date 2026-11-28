@@ -2,6 +2,7 @@
 @import './tokens.css';
 @import './typography.css';
 @import './layout.css';
+@import './ui.css';
 
 /* Bridge CSS variables → Tailwind utilities (bg-bg, text-ink, text-cyan, …) */
 @theme {

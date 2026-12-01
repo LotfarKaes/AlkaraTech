@@ -23,7 +23,7 @@ function ServicePrice({ price }) {
   if (price.kind === 'monthly') {
     return (
       <>
-        <b>{price.value}</b>/month
+        <b>{price.value}</b>/month{price.suffix ? ` ${price.suffix}` : ''}
       </>
     );
   }

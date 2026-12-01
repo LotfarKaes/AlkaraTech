@@ -99,7 +99,9 @@ export function EstimatorSection() {
                   <div className="cr-v">
                     <span className="gradtext-cy">{estimate.priceLabel}</span>
                   </div>
-                  <div className="cr-note">confirmed after we review your complete requirements</div>
+                  <div className="cr-note">
+                    {estimate.hoursLabel} est. · {estimate.rateLabel} · confirmed after scope review
+                  </div>
                 </div>
               </div>
               <div className="calc-bar" aria-hidden="true">

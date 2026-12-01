@@ -42,4 +42,4 @@ Deploy notes: [DEPLOY.md](./DEPLOY.md)
 | SEO domain & meta | `src/lib/seo.js` |
 | Navigation links | `src/lib/navigation.js` |
 
-Replace `[EMAIL]`, `[PRICE]`, and set `SITE_ORIGIN` in `src/lib/seo.js` before launch.
+Replace `[EMAIL]` and set `SITE_ORIGIN` in `src/lib/seo.js`. Hourly rate: `src/lib/rates.js` (`HOURLY_RATE = 35`).

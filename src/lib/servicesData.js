@@ -3,7 +3,12 @@
  * Icons resolved in ServicesSection via CARD_ICONS map.
  */
 
-const PRICE = '[PRICE]';
+import { formatUsd, HOURLY_LABEL, HOURLY_LABEL_LONG, HOURLY_RATE, priceForDays, priceForHours } from './rates.js';
+
+const ONE_HOUR = formatUsd(HOURLY_RATE);
+const KIT_PRICE = formatUsd(priceForHours(24));
+const FCTO_MONTH = formatUsd(priceForHours(20));
+const MVP_FROM = formatUsd(priceForDays(14));
 
 export const SERVICE_TABS = [
   {
@@ -37,7 +42,7 @@ export const SERVICE_TABS = [
           { label: 'Stripe', variant: 'emerald' },
           { label: 'PostgreSQL' },
         ],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: MVP_FROM, suffix: `after review · ${HOURLY_LABEL_LONG}` },
         cta: { label: 'Discuss Your MVP', variant: 'primary' },
       },
       {
@@ -60,7 +65,7 @@ export const SERVICE_TABS = [
           { label: 'Next.js' },
           { label: 'Vector DB' },
         ],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: HOURLY_LABEL_LONG, suffix: 'after review' },
         cta: { label: 'Discuss Your Product', variant: 'violet' },
       },
       {
@@ -83,7 +88,7 @@ export const SERVICE_TABS = [
           { label: 'SEO', variant: 'cyan' },
           { label: 'Resend' },
         ],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: HOURLY_LABEL_LONG, suffix: 'after review' },
         cta: { label: 'Plan Your Website', variant: 'primary' },
       },
       {
@@ -106,7 +111,7 @@ export const SERVICE_TABS = [
           { label: 'Stripe' },
           { label: 'C# API' },
         ],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: HOURLY_LABEL_LONG, suffix: 'after review' },
         cta: { label: 'Discuss Your Portal', variant: 'violet' },
       },
     ],
@@ -142,7 +147,7 @@ export const SERVICE_TABS = [
           { label: 'Replit' },
           { label: '→ Next.js', variant: 'emerald' },
         ],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: HOURLY_LABEL_LONG, suffix: 'after review' },
         cta: { label: 'Request an App Review', variant: 'primary' },
       },
       {
@@ -165,7 +170,7 @@ export const SERVICE_TABS = [
           { label: 'React' },
           { label: 'Vue.js' },
         ],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: HOURLY_LABEL_LONG, suffix: 'after review' },
         cta: { label: 'Plan Your Migration', variant: 'violet' },
       },
       {
@@ -188,7 +193,7 @@ export const SERVICE_TABS = [
           { label: 'SQL Server' },
           { label: 'Redis' },
         ],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: HOURLY_LABEL_LONG, suffix: 'after review' },
         cta: { label: 'Discuss Your Backend', variant: 'primary' },
       },
       {
@@ -210,7 +215,7 @@ export const SERVICE_TABS = [
           { label: 'Docker' },
           { label: 'Linux' },
         ],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: HOURLY_LABEL_LONG, suffix: 'after review' },
         cta: { label: 'Review Your Hosting', variant: 'violet' },
       },
     ],
@@ -241,11 +246,11 @@ export const SERVICE_TABS = [
           'Clear next steps after the call',
         ],
         badges: [
-          { label: PRICE, variant: 'cyan' },
+          { label: HOURLY_LABEL, variant: 'cyan' },
           { label: '60 min' },
           { label: 'Recorded', variant: 'emerald' },
         ],
-        price: { kind: 'flat', value: PRICE, suffix: 'one-time' },
+        price: { kind: 'flat', value: ONE_HOUR, suffix: `one-time · ${HOURLY_LABEL_LONG}` },
         cta: { label: 'Book a Strategy Call', variant: 'primary', open: 'booking' },
       },
       {
@@ -263,11 +268,11 @@ export const SERVICE_TABS = [
           'Priority Slack access — pause anytime',
         ],
         badges: [
-          { label: `${PRICE}/month`, variant: 'violet' },
-          { label: 'Flexible scope' },
+          { label: `${FCTO_MONTH}/mo`, variant: 'violet' },
+          { label: HOURLY_LABEL },
           { label: 'Clear agreement' },
         ],
-        price: { kind: 'monthly', value: PRICE },
+        price: { kind: 'monthly', value: FCTO_MONTH, suffix: `· ${HOURLY_LABEL_LONG}` },
         cta: { label: 'Discuss Ongoing Support', variant: 'violet' },
       },
       {
@@ -285,11 +290,11 @@ export const SERVICE_TABS = [
           'Deploy templates + 30 min setup video',
         ],
         badges: [
-          { label: PRICE, variant: 'emerald' },
-          { label: 'Starter code' },
+          { label: KIT_PRICE, variant: 'emerald' },
+          { label: HOURLY_LABEL },
           { label: 'Setup guide' },
         ],
-        price: { kind: 'flat', value: PRICE, suffix: 'one-time' },
+        price: { kind: 'flat', value: KIT_PRICE, suffix: `one-time · ${HOURLY_LABEL_LONG}` },
         cta: {
           label: 'Ask About the Kit',
           variant: 'primary',
@@ -325,7 +330,7 @@ export const SERVICE_TABS = [
           'Brand-voiced, guardrailed, multilingual',
         ],
         badges: [{ label: 'GPT-4o / Claude', variant: 'cyan' }, { label: 'Calendar' }, { label: 'CRM Sync' }],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: HOURLY_LABEL_LONG, suffix: 'after review' },
         cta: { label: 'Discuss an AI Assistant', variant: 'primary' },
       },
       {
@@ -343,7 +348,7 @@ export const SERVICE_TABS = [
           'Deliverability: warmup, spintax, pacing',
         ],
         badges: [{ label: 'Enrichment', variant: 'violet' }, { label: 'Email' }, { label: 'LinkedIn' }],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: HOURLY_LABEL_LONG, suffix: 'after review' },
         cta: { label: 'Plan Your Lead Workflow', variant: 'violet' },
       },
       {
@@ -361,7 +366,7 @@ export const SERVICE_TABS = [
           'Search Console indexing pipeline',
         ],
         badges: [{ label: 'Next.js', variant: 'emerald' }, { label: 'SEO', variant: 'cyan' }, { label: 'ISR' }],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: HOURLY_LABEL_LONG, suffix: 'after review' },
         cta: { label: 'Discuss SEO Automation', variant: 'primary' },
       },
       {
@@ -379,7 +384,7 @@ export const SERVICE_TABS = [
           'Weekly revenue-driver digest',
         ],
         badges: [{ label: 'PostHog', variant: 'coral' }, { label: 'Stripe' }, { label: 'Resend' }],
-        price: { kind: 'from', value: PRICE, suffix: 'after review' },
+        price: { kind: 'from', value: HOURLY_LABEL_LONG, suffix: 'after review' },
         cta: { label: 'Review Your Funnel', variant: 'violet' },
       },
     ],

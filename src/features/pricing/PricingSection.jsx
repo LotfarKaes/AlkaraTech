@@ -17,7 +17,7 @@ export function PricingSection() {
             Choose the Right <span className="hl-amber">Starting Point</span>
           </h2>
           <p className="lead-sub reveal" style={{ '--d': '.16s' }}>
-            Start with a strategy call, a focused MVP, reusable starter code, or ongoing support. Final
+            All build estimates use <strong>$35 per hour</strong> (8 billable hours per delivery day). Final
             prices are confirmed in writing after the scope is reviewed.
           </p>
         </div>

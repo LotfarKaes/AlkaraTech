@@ -1,12 +1,17 @@
-const PRICE = '[PRICE]';
+import { formatUsd, HOURLY_LABEL, HOURLY_LABEL_LONG, HOURLY_RATE, priceForDays, priceForHours } from './rates.js';
+
+/** Kit ≈ 24h delivery; MVP anchor = 14 billable days; growth billed hourly. */
+const KIT_HOURS = 24;
+const MVP_BUILD_DAYS = 14;
+const GROWTH_MONTHLY_HOURS = 20;
 
 export const PRICING_PLANS = [
   {
     id: 'kit',
     tag: 'Digital Product',
     title: 'Digital SaaS Boilerplate Kit',
-    price: PRICE,
-    priceSuffix: 'one-time',
+    price: formatUsd(priceForHours(KIT_HOURS)),
+    priceSuffix: `one-time · ${HOURLY_LABEL}`,
     description:
       'A reusable Next.js starter project with common SaaS features, documentation, and deployment guidance.',
     perks: [
@@ -28,8 +33,8 @@ export const PRICING_PLANS = [
     id: 'call',
     tag: 'Advisory',
     title: '1-Hour Founder Strategy & Tech Audit',
-    price: PRICE,
-    priceSuffix: 'one-time',
+    price: formatUsd(HOURLY_RATE),
+    priceSuffix: `one-time · ${HOURLY_LABEL_LONG}`,
     description:
       'A focused 60-minute review of your idea or codebase, followed by clear priorities and practical next steps.',
     perks: [
@@ -46,8 +51,8 @@ export const PRICING_PLANS = [
     id: 'mvp',
     tag: 'Flagship Build',
     title: '14-Day Full-Stack MVP Build',
-    price: PRICE,
-    priceSuffix: 'after scoping',
+    price: `from ${formatUsd(priceForDays(MVP_BUILD_DAYS))}`,
+    priceSuffix: `after scoping · ${HOURLY_LABEL_LONG}`,
     description:
       'A focused SaaS MVP planned, built, tested, and deployed in a short sprint, with full code ownership at handover.',
     perks: [
@@ -66,8 +71,8 @@ export const PRICING_PLANS = [
     id: 'growth',
     tag: 'Ongoing Partner',
     title: 'AI Sales & Growth Engine',
-    price: PRICE,
-    priceSuffix: '/month',
+    price: formatUsd(priceForHours(GROWTH_MONTHLY_HOURS)),
+    priceSuffix: `/month · ${HOURLY_LABEL_LONG}`,
     description:
       'Ongoing technical and automation support for product improvements, lead workflows, analytics, and search growth.',
     perks: [

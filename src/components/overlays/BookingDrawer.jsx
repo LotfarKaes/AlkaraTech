@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '../ui';
 import { BOOKING_SLOTS, BOOKING_TIMEZONES } from '../../lib/bookingData.js';
+import { formatUsd, HOURLY_LABEL_LONG, HOURLY_RATE } from '../../lib/rates.js';
 import { isValidEmail } from '../../lib/estimator.js';
 import { IconClose } from '../../lib/icons.jsx';
 import { IconFeatureCheck } from '../../features/services/ServiceIcons.jsx';
@@ -110,7 +111,9 @@ export function BookingDrawer({ open, onClose, onToast }) {
               </div>
               <div className="bs-row bs-total">
                 <span>PRICE</span>
-                <b>[PRICE]</b>
+                <b>
+                  {formatUsd(HOURLY_RATE)} · {HOURLY_LABEL_LONG}
+                </b>
               </div>
             </div>
 

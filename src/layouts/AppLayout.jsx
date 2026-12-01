@@ -3,6 +3,7 @@ import { UiActionsProvider } from '../app/UiActionsProvider.jsx';
 import { BackgroundFx } from '../components/layout/BackgroundFx.jsx';
 import { Footer } from '../components/layout/Footer.jsx';
 import { SiteHeader } from '../components/layout/SiteHeader.jsx';
+import { TawkChat } from '../components/chat';
 
 /** Shared page chrome: fixed navbar, mobile drawer, footer around every route. */
 export function AppLayout() {
@@ -19,6 +20,7 @@ export function AppLayout() {
         <Outlet />
       </main>
       <Footer />
+      <TawkChat />
     </div>
     </UiActionsProvider>
   );

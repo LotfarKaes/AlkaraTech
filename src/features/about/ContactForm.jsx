@@ -1,13 +1,19 @@
 import { useCallback, useState } from 'react';
-import { Button } from '../../components/ui';
+import { Button, FieldError } from '../../components/ui';
 import {
   CONTACT_EMPTY,
+  contactFieldMessage,
   contactFormBannerMessage,
   validateContactForm,
 } from '../../lib/contactForm.js';
 
+/** Shown after the client-side check passes (backend still needs to be wired for production). */
 const SUCCESS_MSG =
   'Thanks — we received your message. Connect this form before launch to deliver it.';
+
+function fieldErrorId(name) {
+  return `contact-${name}-error`;
+}
 
 export function ContactForm() {
   const [values, setValues] = useState(CONTACT_EMPTY);
@@ -59,8 +65,10 @@ export function ContactForm() {
             required
             value={values.name}
             aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? fieldErrorId('name') : undefined}
             onChange={(ev) => setField('name', ev.target.value)}
           />
+          <FieldError id={fieldErrorId('name')} message={contactFieldMessage('name', errors.name)} />
         </label>
         <label>
           Email
@@ -71,8 +79,10 @@ export function ContactForm() {
             required
             value={values.email}
             aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? fieldErrorId('email') : undefined}
             onChange={(ev) => setField('email', ev.target.value)}
           />
+          <FieldError id={fieldErrorId('email')} message={contactFieldMessage('email', errors.email)} />
         </label>
       </div>
       <div className="frow">
@@ -115,8 +125,10 @@ export function ContactForm() {
           required
           value={values.desc}
           aria-invalid={errors.desc ? true : undefined}
+          aria-describedby={errors.desc ? fieldErrorId('desc') : undefined}
           onChange={(ev) => setField('desc', ev.target.value)}
         />
+        <FieldError id={fieldErrorId('desc')} message={contactFieldMessage('desc', errors.desc)} />
       </label>
       <Button type="submit" block shine className="magnetic">
         Submit

@@ -9,5 +9,5 @@
 | `useTilt` | 5 | Hero dashboard 3D tilt |
 | `useMagnetic` | 5 | Magnetic button effect |
 | `useCountUp` | 5 | Hero “14 days” counter |
-| `useHashScroll` | 5 | Smooth scroll for `/#section` links |
+| `useHashScroll` | 5 | Top on route change; smooth scroll for `/#section` links (used in `AppLayout`) |
 | `useTiltGroup` | 6 | Tilt on all `.tilt` cards inside a container (tab panels) |

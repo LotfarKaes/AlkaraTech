@@ -4,9 +4,12 @@ import { BackgroundFx } from '../components/layout/BackgroundFx.jsx';
 import { Footer } from '../components/layout/Footer.jsx';
 import { SiteHeader } from '../components/layout/SiteHeader.jsx';
 import { TawkChat } from '../components/chat';
+import { useHashScroll } from '../hooks/useHashScroll.js';
 
 /** Shared page chrome: fixed navbar, mobile drawer, footer around every route. */
 export function AppLayout() {
+  useHashScroll();
+
   return (
     <UiActionsProvider>
     <div className="min-h-screen">

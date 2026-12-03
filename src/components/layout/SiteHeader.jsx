@@ -6,6 +6,7 @@ import { ActionButton, Button } from '../ui';
 import { useActiveNavSection } from '../../hooks/useActiveNavSection.js';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock.js';
 import { useNavbarScroll } from '../../hooks/useNavbarScroll.js';
+import { scrollToPageTop } from '../../hooks/useHashScroll.js';
 import { PRIMARY_NAV } from '../../lib/navigation.js';
 import { IconArrowRight, IconWarn } from '../../lib/icons.jsx';
 
@@ -15,8 +16,14 @@ function NavItem({ item, activeHash }) {
     ? location.pathname === item.path
     : location.pathname === '/' && item.hash === activeHash;
 
+  const onNavClick = () => {
+    if (!item.path) return;
+    const onSameRoute = location.pathname === item.path && !location.hash;
+    if (onSameRoute) scrollToPageTop();
+  };
+
   return (
-    <Link to={item.to} className={isActive ? 'active' : undefined}>
+    <Link to={item.to} className={isActive ? 'active' : undefined} onClick={onNavClick}>
       {item.label}
     </Link>
   );
@@ -104,7 +111,15 @@ export function SiteHeader() {
           </div>
 
           {PRIMARY_NAV.map((item, i) => (
-            <Link key={item.label} to={item.to} className="mnav-a" onClick={closeMobile}>
+            <Link
+              key={item.label}
+              to={item.to}
+              className="mnav-a"
+              onClick={() => {
+                closeMobile();
+                if (item.path && location.pathname === item.path && !location.hash) scrollToPageTop();
+              }}
+            >
               {item.label}
               <span className="idx">{String(i + 1).padStart(2, '0')}</span>
             </Link>

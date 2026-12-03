@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useUiActions } from '../../app/UiActionsProvider.jsx';
 import { Button, Pill } from '../../components/ui';
+import { FORM_MESSAGES } from '../../lib/formMessages.js';
 import { computeEstimate, ESTIMATOR_FEATURES, isValidEmail } from '../../lib/estimator.js';
 import { useScrollReveal } from '../../hooks/useScrollReveal.js';
 import { EstimatorFeature } from './EstimatorFeature.jsx';
@@ -40,7 +41,7 @@ export function EstimatorSection() {
 
   const onSubmit = useCallback(() => {
     if (!isValidEmail(email)) {
-      showToast('Enter a valid email to request a project review.');
+      showToast(FORM_MESSAGES.estimatorEmail);
       emailRef.current?.focus();
       return;
     }

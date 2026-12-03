@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Button } from '../ui';
+import { Button, FieldError } from '../ui';
 import { BOOKING_SLOTS, BOOKING_TIMEZONES } from '../../lib/bookingData.js';
+import { BOOKING_EMPTY, validateBookingForm } from '../../lib/bookingForm.js';
 import { formatUsd, HOURLY_LABEL_LONG, HOURLY_RATE } from '../../lib/rates.js';
-import { isValidEmail } from '../../lib/estimator.js';
 import { IconClose } from '../../lib/icons.jsx';
 import { IconFeatureCheck } from '../../features/services/ServiceIcons.jsx';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock.js';
@@ -26,12 +26,17 @@ function IconDone() {
   );
 }
 
-const EMPTY_BOOK = { bname: '', bemail: '', bfocus: '' };
+function bookingFieldId(name) {
+  return `booking-${name}-error`;
+}
 
+/** Side drawer: pick a slot and submit a strategy-call request (demo until calendar API is connected). */
 export function BookingDrawer({ open, onClose, onToast }) {
   const [timezone, setTimezone] = useState(BOOKING_TIMEZONES[0]);
   const [selectedSlot, setSelectedSlot] = useState(null);
-  const [form, setForm] = useState(EMPTY_BOOK);
+  const [formValues, setFormValues] = useState(BOOKING_EMPTY);
+  const [formErrors, setFormErrors] = useState({});
+  const [formBanner, setFormBanner] = useState(null);
   const [done, setDone] = useState(false);
   const [doneMsg, setDoneMsg] = useState('');
   useBodyScrollLock(open);
@@ -40,7 +45,9 @@ export function BookingDrawer({ open, onClose, onToast }) {
     if (!open) return undefined;
     setTimezone(BOOKING_TIMEZONES[0]);
     setSelectedSlot(null);
-    setForm(EMPTY_BOOK);
+    setFormValues(BOOKING_EMPTY);
+    setFormErrors({});
+    setFormBanner(null);
     setDone(false);
     setDoneMsg('');
     return undefined;
@@ -55,23 +62,45 @@ export function BookingDrawer({ open, onClose, onToast }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
+  const updateField = useCallback((fieldName, value) => {
+    setFormValues((prev) => ({ ...prev, [fieldName]: value }));
+    setFormBanner(null);
+    setFormErrors((prev) => {
+      if (!prev[fieldName]) return prev;
+      const next = { ...prev };
+      delete next[fieldName];
+      return next;
+    });
+  }, []);
+
+  const onSelectSlot = useCallback((slotLabel) => {
+    setSelectedSlot(slotLabel);
+    setFormBanner(null);
+    setFormErrors((prev) => {
+      if (!prev.slot) return prev;
+      const next = { ...prev };
+      delete next.slot;
+      return next;
+    });
+  }, []);
+
   const onSubmit = useCallback(
     (e) => {
       e.preventDefault();
-      if (!selectedSlot) {
-        onToast?.('Pick a time slot first ⚡');
+      const { errors, banner } = validateBookingForm(formValues, selectedSlot);
+      setFormErrors(errors);
+      if (banner) {
+        setFormBanner({ type: 'error', text: banner });
+        onToast?.(banner);
         return;
       }
-      if (!form.bname.trim() || !isValidEmail(form.bemail)) {
-        onToast?.('Add your name and a valid email to reserve.');
-        return;
-      }
+      setFormBanner(null);
       setDoneMsg(
-        `Your request for ${selectedSlot} is ready for ${form.bemail.trim()}. Connect this form to a calendar service before launch to send and confirm the booking.`,
+        `Your request for ${selectedSlot} is ready for ${formValues.customerEmail.trim()}. Connect this form to a calendar service before launch to send and confirm the booking.`,
       );
       setDone(true);
     },
-    [form, selectedSlot, onToast],
+    [formValues, selectedSlot, onToast],
   );
 
   if (typeof document === 'undefined') return null;
@@ -164,7 +193,12 @@ export function BookingDrawer({ open, onClose, onToast }) {
                 }}
               >
                 Pick your slot — this week
-                <div className="slot-grid" id="slotGrid">
+                <div
+                  className="slot-grid"
+                  id="slotGrid"
+                  aria-invalid={formErrors.slot ? true : undefined}
+                  aria-describedby={formErrors.slot ? bookingFieldId('slot') : undefined}
+                >
                   {BOOKING_SLOTS.map((slot) => (
                     <button
                       key={slot.id}
@@ -173,48 +207,75 @@ export function BookingDrawer({ open, onClose, onToast }) {
                       disabled={slot.full}
                       tabIndex={slot.full ? -1 : undefined}
                       aria-disabled={slot.full || undefined}
-                      onClick={() => setSelectedSlot(slot.label)}
+                      onClick={() => onSelectSlot(slot.label)}
                     >
                       {slot.label}
                     </button>
                   ))}
                 </div>
+                {formErrors.slot && (
+                  <FieldError id={bookingFieldId('slot')} message="Choose an available time slot." />
+                )}
               </label>
             </div>
 
             <form className="m-form" id="bookFormEl" noValidate onSubmit={onSubmit}>
+              {formBanner && (
+                <div
+                  className={`contact-form-status ${formBanner.type}`}
+                  role={formBanner.type === 'error' ? 'alert' : 'status'}
+                >
+                  {formBanner.text}
+                </div>
+              )}
               <div className="frow">
                 <label>
                   Name
                   <input
                     type="text"
-                    name="bname"
+                    name="customerName"
                     placeholder="Ada Founder"
                     required
-                    value={form.bname}
-                    onChange={(e) => setForm((p) => ({ ...p, bname: e.target.value }))}
+                    value={formValues.customerName}
+                    aria-invalid={formErrors.customerName ? true : undefined}
+                    aria-describedby={formErrors.customerName ? bookingFieldId('customerName') : undefined}
+                    onChange={(e) => updateField('customerName', e.target.value)}
                   />
+                  {formErrors.customerName && (
+                    <FieldError id={bookingFieldId('customerName')} message="Please enter your name." />
+                  )}
                 </label>
                 <label>
                   Email
                   <input
                     type="email"
-                    name="bemail"
+                    name="customerEmail"
                     placeholder="ada@startup.com"
                     required
-                    value={form.bemail}
-                    onChange={(e) => setForm((p) => ({ ...p, bemail: e.target.value }))}
+                    value={formValues.customerEmail}
+                    aria-invalid={formErrors.customerEmail ? true : undefined}
+                    aria-describedby={formErrors.customerEmail ? bookingFieldId('customerEmail') : undefined}
+                    onChange={(e) => updateField('customerEmail', e.target.value)}
                   />
+                  {formErrors.customerEmail === 'invalid' && (
+                    <FieldError
+                      id={bookingFieldId('customerEmail')}
+                      message="That email looks off — please check the spelling and try again."
+                    />
+                  )}
+                  {formErrors.customerEmail === 'required' && (
+                    <FieldError id={bookingFieldId('customerEmail')} message="Please enter your email address." />
+                  )}
                 </label>
               </div>
               <label>
                 What should we focus on?
                 <input
                   type="text"
-                  name="bfocus"
+                  name="sessionFocus"
                   placeholder="Architecture review of my Lovable prototype"
-                  value={form.bfocus}
-                  onChange={(e) => setForm((p) => ({ ...p, bfocus: e.target.value }))}
+                  value={formValues.sessionFocus}
+                  onChange={(e) => updateField('sessionFocus', e.target.value)}
                 />
               </label>
               <button className="pay-btn magnetic" type="submit" id="payBtn">

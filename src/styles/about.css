@@ -438,3 +438,9 @@
   border: 1px solid rgba(16, 185, 129, 0.35);
   color: var(--ok-msg-text);
 }
+.m-form .field-error {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--warn-text, #ffb199);
+}

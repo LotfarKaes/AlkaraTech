@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Button } from '../ui';
+import { Button, FieldError } from '../ui';
 import { IconArrowRight, IconClose } from '../../lib/icons.jsx';
 import {
   SCOPE_EMPTY,
   SCOPE_SERVICES,
   SCOPE_STACKS,
+  scopeFieldMessage,
+  scopeFormBannerMessage,
   validateScopeForm,
 } from '../../lib/scopeForm.js';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock.js';
@@ -27,15 +29,32 @@ function IconDone() {
   );
 }
 
-function ScopeFormFields({ values, onChange }) {
-  const set = (name) => (e) => onChange((prev) => ({ ...prev, [name]: e.target.value }));
+function scopeFieldId(name) {
+  return `scope-${name}-error`;
+}
+
+function ScopeFormFields({ values, errors, onChange, onClearError }) {
+  const set = (name) => (e) => {
+    onChange((prev) => ({ ...prev, [name]: e.target.value }));
+    onClearError?.(name);
+  };
 
   return (
     <>
       <div className="frow">
         <label>
           Your name
-          <input type="text" name="name" placeholder="Ada Founder" required value={values.name} onChange={set('name')} />
+          <input
+            type="text"
+            name="name"
+            placeholder="Ada Founder"
+            required
+            value={values.name}
+            aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? scopeFieldId('name') : undefined}
+            onChange={set('name')}
+          />
+          <FieldError id={scopeFieldId('name')} message={scopeFieldMessage('name', errors.name)} />
         </label>
         <label>
           Work email
@@ -45,8 +64,11 @@ function ScopeFormFields({ values, onChange }) {
             placeholder="ada@startup.com"
             required
             value={values.email}
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? scopeFieldId('email') : undefined}
             onChange={set('email')}
           />
+          <FieldError id={scopeFieldId('email')} message={scopeFieldMessage('email', errors.email)} />
         </label>
       </div>
       <label>
@@ -57,8 +79,11 @@ function ScopeFormFields({ values, onChange }) {
           placeholder="e.g. AI-powered CRM for wedding photographers"
           required
           value={values.idea}
+          aria-invalid={errors.idea ? true : undefined}
+          aria-describedby={errors.idea ? scopeFieldId('idea') : undefined}
           onChange={set('idea')}
         />
+        <FieldError id={scopeFieldId('idea')} message={scopeFieldMessage('idea', errors.idea)} />
       </label>
       <div className="frow">
         <label>
@@ -100,12 +125,26 @@ function ScopeFormFields({ values, onChange }) {
 
 export function ScopeModal({ open, onClose, onToast }) {
   const [values, setValues] = useState(SCOPE_EMPTY);
+  const [errors, setErrors] = useState({});
+  const [banner, setBanner] = useState(null);
   const [done, setDone] = useState(false);
   useBodyScrollLock(open);
+
+  const clearFieldError = useCallback((fieldName) => {
+    setBanner(null);
+    setErrors((prev) => {
+      if (!prev[fieldName]) return prev;
+      const next = { ...prev };
+      delete next[fieldName];
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
     setValues(SCOPE_EMPTY);
+    setErrors({});
+    setBanner(null);
     setDone(false);
     return undefined;
   }, [open]);
@@ -122,11 +161,15 @@ export function ScopeModal({ open, onClose, onToast }) {
   const onSubmit = useCallback(
     (e) => {
       e.preventDefault();
-      const err = validateScopeForm(values);
-      if (err) {
-        onToast?.(err);
+      const nextErrors = validateScopeForm(values);
+      setErrors(nextErrors);
+      const msg = scopeFormBannerMessage(nextErrors);
+      if (msg) {
+        setBanner({ type: 'error', text: msg });
+        onToast?.(msg);
         return;
       }
+      setBanner(null);
       setDone(true);
     },
     [values, onToast],
@@ -157,7 +200,15 @@ export function ScopeModal({ open, onClose, onToast }) {
               information to prepare for your project review.
             </p>
             <form className="m-form" id="scopeFormEl" noValidate onSubmit={onSubmit}>
-              <ScopeFormFields values={values} onChange={setValues} />
+              {banner && (
+                <div
+                  className={`contact-form-status ${banner.type}`}
+                  role={banner.type === 'error' ? 'alert' : 'status'}
+                >
+                  {banner.text}
+                </div>
+              )}
+              <ScopeFormFields values={values} errors={errors} onChange={setValues} onClearError={clearFieldError} />
             </form>
           </div>
         ) : (

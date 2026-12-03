@@ -170,6 +170,13 @@
   color: var(--emerald);
   flex: none;
 }
+
+.m-form .field-error {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--warn-text, #ffb199);
+}
 .m-done {
   display: none;
   flex-direction: column;
